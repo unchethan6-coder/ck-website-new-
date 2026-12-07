@@ -79,3 +79,25 @@ export function ChristmasLights({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+/** A small Santa hat, drawn to sit tilted on the corner of the logo mark. */
+export function SantaHat({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 64 52" className={`pointer-events-none ${className}`}>
+      <defs>
+        <linearGradient id="santa-hat-red" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FF4D5E" />
+          <stop offset="1" stopColor="#B3122A" />
+        </linearGradient>
+      </defs>
+      {/* Cone, flopping over to the right */}
+      <path d="M8 38 C 12 18, 26 6, 44 8 C 52 9, 56 16, 54 26 C 50 20, 44 18, 40 22 C 46 28, 50 33, 52 38 Z" fill="url(#santa-hat-red)" />
+      {/* Fur brim */}
+      <rect x="3" y="34" width="52" height="12" rx="6" fill="#F4F4F6" />
+      <rect x="3" y="34" width="52" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9" />
+      {/* Pom-pom */}
+      <circle cx="54" cy="27" r="7" fill="#FFFFFF" />
+      <circle cx="52" cy="25" r="2.5" fill="#E9E9EE" />
+    </svg>
+  );
+}

@@ -31,6 +31,8 @@ import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { GlobalSearchDialog } from "@/components/search/GlobalSearchDialog";
 import { useVipOffer } from "@/components/shared/useVipOffer";
 import { isAdLandingPath, navFromPrice } from "@/lib/adLanding";
+import { isChristmas } from "@/lib/seasonal";
+import { SantaHat } from "@/components/fx/Snowfall";
 
 interface NavColumnItem {
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -58,6 +60,9 @@ export function TopNav() {
   const pathname = usePathname();
   // The Meta ad landing page: exact prices, no affiliate pitch, simulated wording.
   const adLanding = isAdLandingPath(pathname);
+  // Read after mount, so the server and the first client render agree.
+  const [christmas, setChristmas] = useState(false);
+  useEffect(() => setChristmas(isChristmas()), []);
   const priceLabel = (key: string) => {
     if (adLanding) {
       const from = navFromPrice(key);
@@ -353,13 +358,19 @@ export function TopNav() {
               className="shrink-0 pr-1 lg:pr-2 whitespace-nowrap flex items-center gap-2 cursor-pointer"
               data-od-id="nav-logo"
             >
-              <img
-                src="/images/brand/ckpropfirm-logo.svg"
-                alt="ckpropfirm"
-                width={884}
-                height={174}
-                className="h-6 sm:h-7 w-auto object-contain"
-              />
+              <span className="relative inline-block">
+                <img
+                  src="/images/brand/ckpropfirm-logo.svg"
+                  alt="ckpropfirm"
+                  width={884}
+                  height={174}
+                  className="h-6 sm:h-7 w-auto object-contain"
+                />
+                {/* During the Christmas theme the CK mark wears a Santa hat (lib/seasonal.ts). */}
+                {christmas && (
+                  <SantaHat className="absolute left-[12%] -top-[62%] w-[20%] rotate-[14deg] drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)]" />
+                )}
+              </span>
             </Link>
 
             {/* Desktop Navigation Links */}
