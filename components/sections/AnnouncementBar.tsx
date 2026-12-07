@@ -8,6 +8,7 @@ import { VIP_OFFER } from "@/lib/vipOffer";
 import { useVipOffer } from "@/components/shared/useVipOffer";
 import { usePathname } from "next/navigation";
 import { AD_BANNER_ENDS_AT, isAdLandingPath } from "@/lib/adLanding";
+import { isChristmas } from "@/lib/seasonal";
 
 export function AnnouncementBar({ banners }: { banners?: string[] } = {}) {
   const [visible, setVisible] = useState(true);
@@ -15,7 +16,10 @@ export function AnnouncementBar({ banners }: { banners?: string[] } = {}) {
   const { vip, copy, challengeHref } = useVipOffer();
   const format = useFormatter();
   // On the ad landing page the offer carries an end date and the bar goes once it passes.
-  const endsAt = isAdLandingPath(usePathname()) && AD_BANNER_ENDS_AT ? new Date(AD_BANNER_ENDS_AT) : null;
+  const pathname = usePathname();
+  const endsAt = isAdLandingPath(pathname) && AD_BANNER_ENDS_AT ? new Date(AD_BANNER_ENDS_AT) : null;
+  // On the homepage, while the Christmas theme runs, the same offer is billed as a gift.
+  const festive = !vip && /^\/[a-z]{2}\/?$/.test(pathname ?? "") && isChristmas();
   const [expired, setExpired] = useState(false);
   useEffect(() => {
     if (!endsAt) return;
@@ -35,9 +39,9 @@ export function AnnouncementBar({ banners }: { banners?: string[] } = {}) {
       data-od-id="announcement-bar"
     >
       <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 pr-7 sm:pr-8">
-        <span className="text-sm">🎁</span>
+        <span className="text-sm">{festive ? "🎄" : "🎁"}</span>
         <span className="font-semibold text-white/95 tracking-wide">
-          <span className="text-[#A98BFF]">{t("badge")}:</span> {copy(t("discount"))} {t("allEvaluations")}!
+          <span className="text-[#A98BFF]">{festive ? t("xmasBadge") : t("badge")}:</span> {copy(t("discount"))} {t("allEvaluations")}!
         </span>
         {code && (
           <span className="inline-flex items-center rounded border border-[#894CEF]/40 bg-[#894CEF]/10 px-2 py-0.5 font-mono text-[11px] sm:text-xs font-bold text-[#A98BFF]">

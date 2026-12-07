@@ -6,7 +6,8 @@
     "codeLabel": "UTILISER LE CODE",
     "expiresIn": "EXPIRE DANS",
     "claimOffer": "PROFITER DE 75% DE RÉDUCTION",
-    "endsOn": "Se termine le {date}"
+    "endsOn": "Se termine le {date}",
+    "xmasBadge": "CADEAU DE NOËL"
   },
   "nav": {
     "evaluation": "Évaluation",
@@ -86,7 +87,9 @@
     "headlineLine2": "en Gagnants, partout.",
     "subcopy": "Prouvez vos compétences en environnement simulé sur MT5 et TradeLocker. Sans limite de temps, trading d'actualités autorisé, règles claires et sans frais cachés.",
     "startChallenge": "Démarrer Votre Challenge",
-    "exploreObjectives": "Voir le fonctionnement"
+    "exploreObjectives": "Voir le fonctionnement",
+    "xmasBadge": "Offre cadeau de Noël",
+    "xmasCta": "Réclamez votre cadeau de Noël"
   },
   "stats": {
     "payoutTime": "Paiement Garanti",

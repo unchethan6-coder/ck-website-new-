@@ -6,7 +6,8 @@
     "codeLabel": "USE CODE",
     "expiresIn": "EXPIRES IN",
     "claimOffer": "CLAIM 75% OFF",
-    "endsOn": "Ends {date}"
+    "endsOn": "Ends {date}",
+    "xmasBadge": "CHRISTMAS GIFT"
   },
   "nav": {
     "programs": "Programs",
@@ -85,7 +86,9 @@
     "headlineLine2": "into Winners globally.",
     "subcopy": "Prove your skills in a simulated environment on MT5 & TradeLocker. No time limits, news trading allowed, transparent rules, and no hidden fees.",
     "startChallenge": "Start Challenge",
-    "exploreObjectives": "Compare Plans"
+    "exploreObjectives": "Compare Plans",
+    "xmasBadge": "Christmas gift offer",
+    "xmasCta": "Claim your Christmas gift"
   },
   "stats": {
     "payoutTime": "Guaranteed Payout",

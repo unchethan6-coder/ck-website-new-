@@ -6,7 +6,8 @@
     "codeLabel": "CODE NUTZEN",
     "expiresIn": "ENDET IN",
     "claimOffer": "75% RABATT SICHERN",
-    "endsOn": "Endet am {date}"
+    "endsOn": "Endet am {date}",
+    "xmasBadge": "WEIHNACHTSGESCHENK"
   },
   "nav": {
     "evaluation": "Evaluierung",
@@ -86,7 +87,9 @@
     "headlineLine2": "weltweit zu Gewinnern.",
     "subcopy": "Beweisen Sie Ihr Können in einer simulierten Umgebung auf MT5 & TradeLocker. Keine Zeitlimits, News-Trading erlaubt, transparente Regeln und keine versteckten Gebühren.",
     "startChallenge": "Starten Sie Ihre Challenge",
-    "exploreObjectives": "Ablauf ansehen"
+    "exploreObjectives": "Ablauf ansehen",
+    "xmasBadge": "Weihnachtsgeschenk-Angebot",
+    "xmasCta": "Hol dir dein Weihnachtsgeschenk"
   },
   "stats": {
     "payoutTime": "Garantierte Auszahlung",

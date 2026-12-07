@@ -1137,3 +1137,34 @@ main :where(h1, h2, h3, h4, h5, h6) {
   .vip-figure, .vip-bolt-a, .vip-bolt-b { animation: none; }
   .vip-bolt { opacity: 0; }
 }
+
+/* ── Christmas theme (components/fx/Snowfall.tsx, lib/seasonal.ts) ── */
+.snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snow-fall {
+  to { transform: translate3d(var(--snow-drift, 0), 110vh, 0); }
+}
+.xmas-bulb {
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--bulb);
+  box-shadow: 0 0 8px 2px var(--bulb);
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: 0 0 2px 0 var(--bulb); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .xmas-bulb { animation: none; }
+}

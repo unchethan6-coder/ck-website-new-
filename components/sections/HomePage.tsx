@@ -21,6 +21,7 @@ import {
 } from "@/lib/cms";
 import type { VideoItem } from "@/components/sections/Testimonials";
 import { activeHeroVideo } from "@/lib/heroTakeover";
+import { isChristmas } from "@/lib/seasonal";
 import { FUNDING_PLAN_RAW_DATA } from "@/lib/content";
 import { discountPlans, VIP_OFFER } from "@/lib/vipOffer";
 import { VipHeroArt } from "@/components/sections/VipHeroArt";
@@ -60,7 +61,7 @@ export async function HomePage({ vip = false }: { vip?: boolean }) {
   return (
     <main className="home-purple-theme min-h-screen">
       {/* S1 — Hero: Light */}
-      <Hero video={vip ? null : activeHeroVideo()} aside={vip ? <VipHeroArt /> : null} />
+      <Hero video={vip ? null : activeHeroVideo()} aside={vip ? <VipHeroArt /> : null} festive={!vip && isChristmas()} />
 
       {/* S2 — Stats Strip: Light (was Jet Black) */}
       <StatsStrip />

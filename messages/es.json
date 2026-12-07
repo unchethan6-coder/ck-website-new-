@@ -6,7 +6,8 @@
     "codeLabel": "USA EL CÓDIGO",
     "expiresIn": "TERMINA EN",
     "claimOffer": "OBTENER 75% DTO",
-    "endsOn": "Termina el {date}"
+    "endsOn": "Termina el {date}",
+    "xmasBadge": "REGALO DE NAVIDAD"
   },
   "nav": {
     "evaluation": "Evaluación",
@@ -86,7 +87,9 @@
     "headlineLine2": "en Ganadores globalmente.",
     "subcopy": "Demuestra tus habilidades en un entorno simulado en MT5 y TradeLocker. Sin límites de tiempo, trading de noticias permitido, reglas transparentes y sin tarifas ocultas.",
     "startChallenge": "Comienza tu Desafío",
-    "exploreObjectives": "Ver cómo funciona"
+    "exploreObjectives": "Ver cómo funciona",
+    "xmasBadge": "Oferta regalo de Navidad",
+    "xmasCta": "Reclama tu regalo de Navidad"
   },
   "stats": {
     "payoutTime": "Pago Garantizado",

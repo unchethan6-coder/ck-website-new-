@@ -4,7 +4,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowRight, Play, BarChart2, Coins, Zap } from "lucide-react";
+import { ArrowRight, Play, BarChart2, Coins, Snowflake, Zap } from "lucide-react";
+import { ChristmasLights, Snowfall } from "@/components/fx/Snowfall";
+import { CHRISTMAS_MASCOT } from "@/lib/seasonal";
 import type { HeroVideo } from "@/lib/heroTakeover";
 
 /** Interactions a browser accepts as permission to play sound. */
@@ -30,11 +32,14 @@ export function Hero({
   video = null,
   aside = null,
   copy = null,
+  festive = false,
 }: {
   video?: HeroVideo | null;
   aside?: React.ReactNode;
   /** Replaces the badge, headline and chips (the ad landing page's reviewed wording). */
   copy?: HeroCopy | null;
+  /** Christmas dress: Santa-hat raccoon, snow, lights and gift wording (see lib/seasonal.ts). */
+  festive?: boolean;
 }) {
   const t = useTranslations("hero");
   const sectionRef = useRef<HTMLElement>(null);
@@ -146,6 +151,13 @@ export function Hero({
         </div>
       )}
 
+      {festive && (
+        <>
+          <ChristmasLights className="z-[1]" />
+          <Snowfall className="z-[1]" />
+        </>
+      )}
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
           {/* Left Column: Copy & Actions */}
@@ -161,7 +173,7 @@ export function Hero({
             >
               <span className="h-2 w-2 rounded-full bg-[#894CEF] shadow-[0_0_8px_#894CEF]" />
               <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#999BA3]">
-                {copy ? copy.badge : t("badge")}
+                {copy ? copy.badge : festive ? t("xmasBadge") : t("badge")}
               </span>
             </motion.div>
 
@@ -262,8 +274,12 @@ export function Hero({
                 href="#start-challenge"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl brand-gradient-btn px-6 py-3.5 text-sm sm:text-base font-bold text-[#1A1030] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 text-center shadow-lg hover:shadow-cyan-500/25"
               >
-                <span>{t("startChallenge")}</span>
-                <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                <span>{festive && !copy ? t("xmasCta") : t("startChallenge")}</span>
+                {festive && !copy ? (
+                  <Snowflake size={18} aria-hidden className="transition-transform duration-500 group-hover:rotate-90" />
+                ) : (
+                  <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                )}
               </a>
 
               <a
@@ -306,6 +322,18 @@ export function Hero({
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="flex w-full justify-center lg:justify-end"
             >
+            {festive ? (
+              // Transparent artwork: no edge mask needed, unlike the year-round mascot.
+              <Image
+                src={CHRISTMAS_MASCOT.src}
+                alt={CHRISTMAS_MASCOT.alt}
+                width={CHRISTMAS_MASCOT.width}
+                height={CHRISTMAS_MASCOT.height}
+                priority
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 58vw"
+                className="relative ml-auto h-auto w-full max-w-[360px] object-contain drop-shadow-[0_0_60px_rgba(139,76,239,0.35)] sm:max-w-[500px] lg:max-w-[600px] xl:max-w-[640px]"
+              />
+            ) : (
             <Image
               src="/images/ck-purple-raccoon.png"
               alt="CK Capital futuristic raccoon mascot holding the CK emblem"
@@ -315,6 +343,7 @@ export function Hero({
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 58vw"
               className="hero-mascot relative ml-auto h-auto w-full max-w-[390px] object-contain drop-shadow-[0_0_60px_rgba(139,76,239,0.22)] sm:max-w-[560px] lg:max-w-[720px] xl:max-w-[790px]"
             />
+            )}
             </motion.div>
             {/* Bottom fade: blends the artwork's hard edge into the section background */}
             <div
