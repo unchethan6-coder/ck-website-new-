@@ -268,7 +268,8 @@
     "oneTimePaymentNotice": "Cada taxa de avaliação é um pagamento único — sem assinaturas, sem cobranças recorrentes e sem taxas ocultas.",
     "quantity": "Quantidade",
     "showAmounts": "Mostrar valores em $",
-    "profitSplitRow": "Divisão de Lucros"
+    "profitSplitRow": "Divisão de Lucros",
+    "christmasGift": "Presente de Natal"
   },
   "platforms": {
     "eyebrow": "Plataformas",

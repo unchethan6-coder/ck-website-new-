@@ -272,7 +272,8 @@
     "oneTimePaymentNotice": "رسوم التقييم تُدفع مرة واحدة فقط — بدون اشتراكات أو رسوم متكررة أو رسوم خفية.",
     "quantity": "الكمية",
     "showAmounts": "عرض المبالغ بالدولار",
-    "profitSplitRow": "نسبة الأرباح"
+    "profitSplitRow": "نسبة الأرباح",
+    "christmasGift": "هدية الميلاد"
   },
   "platforms": {
     "eyebrow": "المنصات",

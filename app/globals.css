@@ -1168,3 +1168,29 @@ main :where(h1, h2, h3, h4, h5, h6) {
   .snow { display: none; }
   .xmas-bulb { animation: none; }
 }
+
+/* Gift-wrapped popular card (ChallengeComparison GiftWrap) */
+.gift-ribbon-v,
+.gift-ribbon-h {
+  background: linear-gradient(var(--gift-dir, 90deg), #8E0F22, #E03348 45%, #F5C451 50%, #E03348 55%, #8E0F22);
+  opacity: 0.55;
+}
+.gift-ribbon-h { --gift-dir: 180deg; }
+.gift-box { animation: gift-shake 6s ease-in-out infinite; transform-origin: 50% 100%; }
+.gift-bow { animation: gift-bow 6s ease-in-out infinite; transform-origin: 50% 80%; }
+/* `rotate`, not `transform`, so it composes with the card's own entrance motion. */
+@keyframes gift-shake {
+  0%, 82%, 100% { rotate: 0deg; }
+  85% { rotate: -2.5deg; }
+  88% { rotate: 2.5deg; }
+  91% { rotate: -1.5deg; }
+  94% { rotate: 1deg; }
+}
+@keyframes gift-bow {
+  0%, 82%, 100% { transform: scale(1) rotate(0deg); }
+  87% { transform: scale(1.2) rotate(-8deg); }
+  92% { transform: scale(1.1) rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-box, .gift-bow { animation: none; }
+}

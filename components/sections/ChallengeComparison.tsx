@@ -52,6 +52,7 @@ export function ChallengeComparison({
   coupon,
   conditions,
   hideScalingCeiling = false,
+  festive = false,
 }: {
   config?: ChallengeConfig | null;
   /** Overrides the plans (and their prices) from config; used by the VIP copy of the homepage. */
@@ -66,6 +67,8 @@ export function ChallengeComparison({
   conditions?: string[] | null;
   /** Leaves out the "Scaling Ceiling: Up to $750,000" row (the ad landing page). */
   hideScalingCeiling?: boolean;
+  /** Christmas: the popular card is wrapped as a gift (see lib/seasonal.ts). */
+  festive?: boolean;
 }) {
   const t = useTranslations("challenge");
 
@@ -447,6 +450,7 @@ export function ChallengeComparison({
                     data-od-id={`challenge-card-${size}`}
                     className={cn(
                       "relative rounded-2xl border bg-[#171820] p-3.5 pt-7 text-left transition-all duration-200 sm:min-h-28 sm:rounded-xl sm:pt-3.5",
+                      size === "100K" && festive && "gift-box",
                       isDisabled
                         ? "opacity-30 cursor-not-allowed pointer-events-none border-white/10"
                         : "cursor-pointer hover:bg-[#1D1E29]",
@@ -455,18 +459,19 @@ export function ChallengeComparison({
                         : "border-white/10"
                     )}
                   >
-                    {size === "100K" && (
+                    {size === "100K" && festive && <GiftWrap label={t("christmasGift")} />}
+                    {size === "100K" && !festive && (
                       <span className="absolute right-2 top-2 z-10 rounded-full bg-[#894CEF] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-sm sm:-top-2 sm:text-[9px]">
                         {t("popular") || "Popular"}
                       </span>
                     )}
-                    <div className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/80">
+                    <div className="relative mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/80">
                       {t("account") || "Account"}
                     </div>
-                    <div className="mb-1.5 text-xl font-extrabold text-white sm:text-lg sm:font-bold">
+                    <div className="relative mb-1.5 text-xl font-extrabold text-white sm:text-lg sm:font-bold">
                       ${size}
                     </div>
-                    <div className="flex flex-col gap-0.5">
+                    <div className="relative flex flex-col gap-0.5">
                       <span className="text-[9px] font-bold uppercase tracking-wider text-white/80">Today</span>
                       <span className="text-sm font-extrabold text-emerald-400 sm:text-xs">
                         {data ? formatMoney(data.disc) : "N/A"}
@@ -909,5 +914,27 @@ function CouponBox({ code, copied, onCopy }: { code: string; copied: boolean; on
         Apply <strong className="text-white/80">{code}</strong> at checkout for 90% off. Start Challenge copies it for you.
       </p>
     </div>
+  );
+}
+
+/**
+ * Christmas wrapping for the popular card: a red ribbon crossing the box, a
+ * bow on top and a "Christmas gift" tag. The box gives a small shake now and
+ * then (.gift-* in globals.css); reduced-motion visitors get it still.
+ */
+function GiftWrap({ label }: { label: string }) {
+  return (
+    <>
+      <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+        <span className="gift-ribbon-v absolute inset-y-0 right-[22%] w-3" />
+        <span className="gift-ribbon-h absolute inset-x-0 top-[44%] h-2.5" />
+      </span>
+      <span aria-hidden className="gift-bow pointer-events-none absolute -top-3 right-[calc(22%-0.65rem)] z-10 text-xl leading-none sm:-top-3.5">
+        🎀
+      </span>
+      <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#D7263D] to-[#B3122A] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(215,38,61,0.55)] sm:-top-2 sm:text-[9px]">
+        <span aria-hidden>🎁</span> {label}
+      </span>
+    </>
   );
 }

@@ -272,7 +272,8 @@
     "oneTimePaymentNotice": "Jede Evaluierungsgebühr ist eine einmalige Zahlung – kein Abo, keine wiederkehrenden Kosten, keine versteckten Gebühren.",
     "quantity": "Anzahl",
     "showAmounts": "Beträge in $ anzeigen",
-    "profitSplitRow": "Gewinnbeteiligung"
+    "profitSplitRow": "Gewinnbeteiligung",
+    "christmasGift": "Weihnachtsgeschenk"
   },
   "platforms": {
     "eyebrow": "Plattformen",

@@ -267,7 +267,8 @@
     "oneTimePaymentNotice": "Every evaluation fee is a one-time payment — no subscriptions, no recurring charges, no hidden fees.",
     "quantity": "Quantity",
     "showAmounts": "Show $ Amounts",
-    "profitSplitRow": "Profit Split"
+    "profitSplitRow": "Profit Split",
+    "christmasGift": "Christmas gift"
   },
   "platforms": {
     "eyebrow": "Platforms",

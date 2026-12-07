@@ -268,7 +268,8 @@
     "oneTimePaymentNotice": "Cada tarifa de evaluación es un pago único: sin suscripciones, sin cargos recurrentes y sin comisiones ocultas.",
     "quantity": "Cantidad",
     "showAmounts": "Mostrar importes en $",
-    "profitSplitRow": "Reparto de Beneficios"
+    "profitSplitRow": "Reparto de Beneficios",
+    "christmasGift": "Regalo de Navidad"
   },
   "platforms": {
     "eyebrow": "Plataformas",

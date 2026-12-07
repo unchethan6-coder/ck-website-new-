@@ -70,7 +70,7 @@ export async function HomePage({ vip = false }: { vip?: boolean }) {
       <ChallengeTypeCards plans={vipPlans ?? config?.fundingPlans ?? undefined} />
 
       {/* S3 — Challenge Selector (evals) */}
-      <ChallengeComparison config={config} fundingPlans={vipPlans} coupon={vip ? { code: VIP_OFFER.code, checkoutUrl: VIP_OFFER.checkoutUrl } : null} />
+      <ChallengeComparison config={config} fundingPlans={vipPlans} coupon={vip ? { code: VIP_OFFER.code, checkoutUrl: VIP_OFFER.checkoutUrl } : null} festive={!vip && isChristmas()} />
 
       {/* S4 — Trade with Peace of Mind (proof): sits below the challenges */}
       <ProofShowcase payouts={payouts} summary={rewardsSummary} />
