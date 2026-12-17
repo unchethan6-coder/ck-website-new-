@@ -2,7 +2,7 @@ import "server-only";
 
 import { createHash, randomInt } from "node:crypto";
 import { get, list, put } from "@vercel/blob";
-import { PRIZES, SECTORS, SPIN_CAMPAIGN, type PrizeId } from "./config";
+import { PRIZES, releasedUnits, SECTORS, SPIN_CAMPAIGN, type PrizeId } from "./config";
 
 /**
  * Spin records, in the same private Vercel Blob store as the leads.
@@ -91,6 +91,64 @@ async function write(path: string, value: unknown, etag: string | null): Promise
   }
 }
 
+/* ── Limited stock: spins/stock/<prize>.json counts the units awarded ── */
+
+interface StockRecord {
+  awarded: number;
+}
+const stockPath = (prize: PrizeId) => `spins/stock/${prize}.json`;
+
+/** Claims one unit if one has been released and not yet won. Conditional write, so no unit is given twice. */
+async function claimUnit(prize: PrizeId): Promise<boolean> {
+  const stock = PRIZES[prize].stock;
+  if (stock === null) return true;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const cur = await read<StockRecord>(stockPath(prize));
+    const awarded = cur?.value.awarded ?? 0;
+    if (awarded >= releasedUnits(stock)) return false;
+    try {
+      await write(stockPath(prize), { awarded: awarded + 1 }, cur?.etag ?? null);
+      return true;
+    } catch (error) {
+      if (!(error instanceof Conflict)) throw error;
+    }
+  }
+  return false;
+}
+
+/** Gives a claimed unit back, when the spin that claimed it could not be saved. */
+async function releaseUnit(prize: PrizeId): Promise<void> {
+  if (PRIZES[prize].stock === null) return;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const cur = await read<StockRecord>(stockPath(prize));
+    if (!cur || cur.value.awarded <= 0) return;
+    try {
+      await write(stockPath(prize), { awarded: cur.value.awarded - 1 }, cur.etag);
+      return;
+    } catch (error) {
+      if (!(error instanceof Conflict)) throw error;
+    }
+  }
+}
+
+/** Awarded and released units of each limited prize, for the admin page. */
+export async function stockReport(): Promise<{ prize: PrizeId; stock: number; released: number; awarded: number }[]> {
+  const limited = Object.values(PRIZES).filter((p) => p.stock !== null);
+  return Promise.all(
+    limited.map(async (p) => ({
+      prize: p.id,
+      stock: p.stock!,
+      released: releasedUnits(p.stock!),
+      awarded: (await read<StockRecord>(stockPath(p.id)))?.value.awarded ?? 0,
+    }))
+  );
+}
+
+function blankSector(): number {
+  const blanks = SECTORS.flatMap((p, i) => (p === null ? [i] : []));
+  return blanks[randomInt(0, blanks.length)];
+}
+
 /* ── Rules ── */
 
 export type SpinError = "limit" | "ip-limit" | "won" | "ip-won";
@@ -128,8 +186,7 @@ function draw(): { sector: number; prize: PrizeId | null } {
       return { sector: options[randomInt(0, options.length)], prize: prize.id };
     }
   }
-  const blanks = SECTORS.flatMap((p, i) => (p === null ? [i] : []));
-  return { sector: blanks[randomInt(0, blanks.length)], prize: null };
+  return { sector: blankSector(), prize: null };
 }
 
 export async function spin(
@@ -143,6 +200,15 @@ export async function spin(
 
     const now = new Date().toISOString();
     const outcome = draw();
+    // A limited prize needs a released, unclaimed unit; without one the spin is a "Try again".
+    let claimed: PrizeId | null = null;
+    if (outcome.prize && PRIZES[outcome.prize].stock !== null) {
+      if (await claimUnit(outcome.prize)) claimed = outcome.prize;
+      else {
+        outcome.prize = null;
+        outcome.sector = blankSector();
+      }
+    }
     const prize = outcome.prize ? PRIZES[outcome.prize] : null;
     const win: SpinWin | null = prize
       ? { prize: prize.id, title: prize.title, icon: prize.icon, code: prize.code, sector: outcome.sector, at: now }
@@ -162,6 +228,8 @@ export async function spin(
       // The email record is the authority: it is written first, conditionally.
       await write(emailPath(email), nextEmail, eRead?.etag ?? null);
     } catch (error) {
+      // The spin was not saved, so a unit it claimed goes back into stock.
+      if (claimed) await releaseUnit(claimed);
       if (error instanceof Conflict) continue;
       throw error;
     }

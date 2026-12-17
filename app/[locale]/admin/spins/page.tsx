@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { listEntries } from "@/lib/spinwheel/server";
+import { listEntries, stockReport } from "@/lib/spinwheel/server";
 import { campaignState, PRIZES, SPIN_CAMPAIGN } from "@/lib/spinwheel/config";
 
 /**
@@ -20,8 +20,9 @@ export default async function SpinAdminPage({ params }: { params: Promise<{ loca
 
   let error: string | null = null;
   let entries: Awaited<ReturnType<typeof listEntries>> = [];
+  let stock: Awaited<ReturnType<typeof stockReport>> = [];
   try {
-    entries = await listEntries();
+    [entries, stock] = await Promise.all([listEntries(), stockReport()]);
   } catch (e) {
     console.error("[spinwheel] list failed", e);
     error = "Couldn't load entries from storage. Refresh to try again.";
@@ -47,6 +48,19 @@ export default async function SpinAdminPage({ params }: { params: Promise<{ loca
             <Stat key={p.id} label={`${p.title}${p.code ? ` (${p.code})` : ""}`} value={p.count} />
           ))}
         </dl>
+
+        <h2 className="mt-10 text-sm font-bold tracking-wide text-white/70 uppercase">Limited prizes</h2>
+        <p className="mt-1 text-xs text-white/50">Units are released evenly across the campaign; one not yet released cannot be won.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {stock.map((s) => (
+            <div key={s.prize} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm">
+              <p className="font-semibold">{PRIZES[s.prize].title}</p>
+              <p className="mt-1 text-white/65 tabular-nums">
+                {s.awarded} won · {Math.max(s.released - s.awarded, 0)} available now · {s.stock - s.released} still to release · {s.stock} in total
+              </p>
+            </div>
+          ))}
+        </div>
 
         <h2 className="mt-10 text-sm font-bold tracking-wide text-[#F5C451] uppercase">Winners to contact</h2>
         <p className="mt-1 text-xs text-white/50">Prizes with no code need the team to set them up and email the winner.</p>
