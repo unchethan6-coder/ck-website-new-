@@ -39,8 +39,41 @@ interface IpRecord {
 }
 
 const hash = (v: string) => createHash("sha256").update(v).digest("hex").slice(0, 40);
-const emailPath = (email: string) => `spins/email/${hash(email)}.json`;
-const ipPath = (ip: string) => `spins/ip/${hash(`${process.env.SPIN_IP_SALT ?? "ck-spinwheel"}:${ip}`)}.json`;
+
+/**
+ * One key per mailbox: "+tags" are dropped everywhere and dots too on Gmail, so
+ * name+1@gmail.com and n.a.m.e@gmail.com count as name@gmail.com.
+ */
+export function mailboxKey(email: string): string {
+  const at = email.lastIndexOf("@");
+  let local = email.slice(0, at).toLowerCase();
+  let domain = email.slice(at + 1).toLowerCase();
+  local = local.split("+")[0];
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return `${local}@${domain}`;
+}
+
+/**
+ * One key per connection. An IPv6 device can switch between countless addresses
+ * inside its /64 network, so IPv6 is limited per /64, not per address.
+ */
+export function connectionKey(ip: string): string {
+  const mapped = ip.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
+  if (mapped) return mapped[1];
+  if (!ip.includes(":")) return ip;
+  const [head, tail = ""] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = ip.includes("::")
+    ? [...left, ...Array(Math.max(8 - left.length - right.length, 0)).fill("0"), ...right]
+    : left;
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
+const emailPath = (email: string) => `spins/email/${hash(mailboxKey(email))}.json`;
+const ipPath = (ip: string) =>
+  `spins/ip/${hash(`${process.env.SPIN_IP_SALT ?? "ck-spinwheel"}:${connectionKey(ip)}`)}.json`;
 
 /* ── Storage: Vercel Blob, or memory when developing without a token ── */
 
@@ -189,18 +222,55 @@ function draw(): { sector: number; prize: PrizeId | null } {
   return { sector: blankSector(), prize: null };
 }
 
+/** Changes the connection's record, re-reading on conflict. Returns null if `change` declines. */
+async function updateIp(ip: string, change: (cur: IpRecord) => IpRecord | null): Promise<IpRecord | null> {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const cur = await read<IpRecord>(ipPath(ip));
+    const next = change(cur?.value ?? { used: 0, won: false });
+    if (!next) return null;
+    try {
+      await write(ipPath(ip), next, cur?.etag ?? null);
+      return next;
+    } catch (error) {
+      if (!(error instanceof Conflict)) throw error;
+    }
+  }
+  throw new Error("Too much contention on this connection");
+}
+
+/**
+ * One spin. The order matters, because several emails can spin from one
+ * connection at the same instant:
+ *   1. the connection's spin is reserved first, with a conditional write, so
+ *      parallel requests cannot all see "spins left" and go past the limit;
+ *   2. the result is drawn, and a limited prize must claim a unit of stock;
+ *   3. a prize must also claim the connection's one win, so two emails on one
+ *      connection cannot both win;
+ *   4. the email's record is written, conditionally. If that fails, steps 1-3
+ *      are undone and the spin is retried from fresh reads.
+ */
 export async function spin(
   email: string,
   ip: string
 ): Promise<{ ok: true; sector: number; status: SpinStatus } | { ok: false; status: SpinStatus }> {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const [eRead, iRead] = await Promise.all([read<EmailRecord>(emailPath(email)), read<IpRecord>(ipPath(ip))]);
-    const before = status(eRead?.value ?? null, iRead?.value ?? null);
-    if (before.blocked) return { ok: false, status: before };
+    const eRead = await read<EmailRecord>(emailPath(email));
 
+    // 1. Reserve the connection's spin (declined if it has won or has none left).
+    let blockedBy: SpinStatus | null = null;
+    const reserved = await updateIp(ip, (cur) => {
+      const st = status(eRead?.value ?? null, cur);
+      if (st.blocked) {
+        blockedBy = st;
+        return null;
+      }
+      return { used: cur.used + 1, won: cur.won };
+    });
+    if (!reserved) return { ok: false, status: blockedBy ?? status(eRead?.value ?? null, null) };
+
+    // 2. Draw. A limited prize needs a released, unclaimed unit; without one the spin is a "Try again".
     const now = new Date().toISOString();
     const outcome = draw();
-    // A limited prize needs a released, unclaimed unit; without one the spin is a "Try again".
     let claimed: PrizeId | null = null;
     if (outcome.prize && PRIZES[outcome.prize].stock !== null) {
       if (await claimUnit(outcome.prize)) claimed = outcome.prize;
@@ -209,11 +279,23 @@ export async function spin(
         outcome.sector = blankSector();
       }
     }
+
+    // 3. One prize per connection: take its win before giving the prize.
+    let tookWin = false;
+    if (outcome.prize) {
+      tookWin = Boolean(await updateIp(ip, (cur) => (cur.won ? null : { used: cur.used, won: true })));
+      if (!tookWin) {
+        if (claimed) await releaseUnit(claimed);
+        claimed = null;
+        outcome.prize = null;
+        outcome.sector = blankSector();
+      }
+    }
+
     const prize = outcome.prize ? PRIZES[outcome.prize] : null;
     const win: SpinWin | null = prize
       ? { prize: prize.id, title: prize.title, icon: prize.icon, code: prize.code, sector: outcome.sector, at: now }
       : null;
-
     const prev = eRead?.value;
     const nextEmail: EmailRecord = {
       email,
@@ -224,32 +306,18 @@ export async function spin(
       updatedAt: now,
     };
 
+    // 4. The email's record, conditional on the version read.
     try {
-      // The email record is the authority: it is written first, conditionally.
       await write(emailPath(email), nextEmail, eRead?.etag ?? null);
     } catch (error) {
-      // The spin was not saved, so a unit it claimed goes back into stock.
+      // Not saved: give back the unit, the connection's spin and its win.
       if (claimed) await releaseUnit(claimed);
+      await updateIp(ip, (cur) => ({ used: Math.max(cur.used - 1, 0), won: tookWin ? false : cur.won }));
       if (error instanceof Conflict) continue;
       throw error;
     }
 
-    // Then the IP record, retried on its own; a lost race here can only undercount by one.
-    let ipAfter: IpRecord = { used: (iRead?.value.used ?? 0) + 1, won: Boolean(iRead?.value.won || win) };
-    for (let j = 0; j < 4; j++) {
-      const cur = await read<IpRecord>(ipPath(ip));
-      ipAfter = { used: (cur?.value.used ?? 0) + 1, won: Boolean(cur?.value.won || win) };
-      try {
-        await write(ipPath(ip), ipAfter, cur?.etag ?? null);
-        break;
-      } catch (error) {
-        if (!(error instanceof Conflict)) throw error;
-      }
-    }
-
-    // A win ends the round, so a spin that wins reports the prize, not "no spins left".
-    const after = status(nextEmail, win ? { used: ipAfter.used, won: false } : ipAfter);
-    return { ok: true, sector: outcome.sector, status: after };
+    return { ok: true, sector: outcome.sector, status: status(nextEmail, { used: reserved.used, won: false }) };
   }
   throw new Error("Too much contention on this entry");
 }

@@ -45,7 +45,13 @@ function view(s: SpinStatus) {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  // The client's address as Vercel's edge saw it. x-real-ip is set by Vercel itself,
+  // so a visitor cannot pick a fresh address by sending their own header.
+  const ip =
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
   if (throttled(ip)) return json({ ok: false, error: "Too many attempts. Please wait a minute and try again." }, 429);
 
   const state = campaignState();
