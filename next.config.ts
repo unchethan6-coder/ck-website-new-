@@ -27,7 +27,18 @@ const nextConfig: NextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // Spin wheel artwork and fonts are content-named, so they never change in place.
+      { source: "/spinwheel/assets/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
+  async rewrites() {
+    return {
+      // The Christmas spin wheel is a standalone page (public/spinwheel/index.html),
+      // served at /{locale}/spinwheel like the rest of the site.
+      beforeFiles: [{ source: "/:locale(en|es|pt|ar|de|fr|hi)/spinwheel", destination: "/spinwheel/index.html" }],
+    };
   },
   images: {
     remotePatterns: [

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 105" aria-hidden="true">
+  <defs>
+    <radialGradient id="ball" cx=".27" cy=".2" r=".8"><stop stop-color="#fffecc"/><stop offset=".25" stop-color="#ffd988"/><stop offset=".71" stop-color="#dc7a13"/><stop offset="1" stop-color="#713220"/></radialGradient>
+    <radialGradient id="berry" cx=".27" cy=".2" r=".8"><stop stop-color="#f3cbff"/><stop offset=".3" stop-color="#cb65ff"/><stop offset=".8" stop-color="#7020ae"/><stop offset="1" stop-color="#361053"/></radialGradient>
+  </defs>
+  <path d="M40 0V25" stroke="#fcd87c" opacity=".68"/><rect x="37" y="24" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="40" cy="36" r="8" fill="url(#ball)"/>
+  <path d="M122 0V50" stroke="#fcd87c" opacity=".68"/><rect x="119" y="49" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="122" cy="66" r="13" fill="url(#berry)"/>
+  <path d="M199 0V18" stroke="#fcd87c" opacity=".68"/><rect x="196" y="17" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="199" cy="28" r="7" fill="url(#ball)"/>
+  <path d="M294 0V60" stroke="#fcd87c" opacity=".68"/><rect x="291" y="59" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="294" cy="78" r="15" fill="url(#ball)"/>
+  <path d="M386 0V23" stroke="#fcd87c" opacity=".68"/><rect x="383" y="22" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="386" cy="36" r="10" fill="url(#berry)"/>
+  <path d="M471 0V40" stroke="#fcd87c" opacity=".68"/><rect x="468" y="39" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="471" cy="52" r="9" fill="url(#ball)"/>
+  <path d="M562 0V29" stroke="#fcd87c" opacity=".68"/><rect x="559" y="28" width="6" height="5" rx="1" fill="#fcbf57"/><circle cx="562" cy="39" r="7" fill="url(#berry)"/>
+</svg>

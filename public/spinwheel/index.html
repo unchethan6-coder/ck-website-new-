@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" data-mode="live">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160628">
+<meta name="robots" content="noindex,nofollow">
+<title>Spin the Wheel • CK Propfirm Christmas Giveaway</title>
+<link rel="icon" href="/spinwheel/assets/2c07d7211f.svg">
+<style>
+/* Page, colours, type, entry form and buttons */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url("/spinwheel/assets/3b51f6f1de.woff2") format("woff2")}
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url("/spinwheel/assets/069be307c1.woff2") format("woff2")}
+:root{font-family:Inter,Arial,sans-serif;background:#11041e;color:white;font-synthesis:none;-webkit-font-smoothing:antialiased;--yellow:#ffda77;--gold:conic-gradient(from 8deg,#ffd677,#fff6c2 3%,#ffc659 8%,#d36f12 14%,#fff3a3 20%,#ffb127 23%,#ffde75 29%,#fff2a8 33%,#ffb13b 38%,#ad510a 43%,#ffce55 49%,#fff5b1 53%,#ffb135 58%,#de7814 64%,#ffe48f 69%,#fff6c3 73%,#ffba39 79%,#aa4704 84%,#ffe686 90%,#fffabe 95%,#ffc157);--frame:min(89vw,1390px);--rim:min(44vw,66.5svh,652px)}
+*{box-sizing:border-box}
+body,h1,h2,p,form,ol,ul,button{margin:0}
+button,a,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffdb72;outline-offset:5px}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.sr{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+.ic{display:block;flex-shrink:0;width:1.26em;height:1.26em;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.scene{isolation:isolate;position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.sky,.glow,#snow,.baubles{z-index:-1;pointer-events:none;position:absolute;inset:0}
+.sky{background:linear-gradient(0deg,rgba(11,1,28,.48),transparent 17%),url("/spinwheel/assets/972e353924.webp") center bottom/100% 100% no-repeat,#140623}
+.glow{background:radial-gradient(ellipse 35% 48% at 70% 48%,#c263e970,transparent 95%),radial-gradient(ellipse 38% 51% at 30% 52%,#38106390,transparent 89%)}
+#snow{width:100%;height:100%}
+.baubles{bottom:auto;display:flex;justify-content:center;align-items:flex-start}
+.baubles img{width:min(44vw,630px);height:auto;display:block;overflow:visible}
+header,footer,nav,.glass,.field,.kicker,.primary,.limit,.counter,.pips,.dates,.legal,.alt,.modalKicker{display:flex;align-items:center;justify-content:center}
+header,footer{position:relative;width:var(--frame);justify-content:space-between;flex-shrink:0;z-index:4}
+header{padding:clamp(22px,3.8vh,46px) 0 12px}
+.brand{display:block;width:clamp(150px,14.65vw,210px)}
+.brand img,.symbol img{display:block;width:100%;height:auto}
+nav{gap:12px}
+.glass,.counter{background:linear-gradient(120deg,#55387070,#170d32ac);border:1px solid #e9c7ff47;box-shadow:inset 0 1px #fff1,0 5px 16px #0e002835;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:50px}
+.glass{height:44px;padding:0 20px;font-size:.94rem;font-weight:600;gap:9px;transition:.2s}
+.round{padding:0;width:44px}
+.round .ic{width:21px;height:21px}
+.glass:hover{border-color:#ffdf91ad;background-color:#532e75}
+.glass:active,.primary:not(:disabled):active{transform:scale(.98)}
+main{width:min(83.5vw,1240px,156svh);flex:1;display:grid;position:relative;grid-template-columns:42% 52.5%;grid-template-rows:auto auto;align-content:center;justify-content:space-between;align-items:center;justify-items:center;padding:clamp(28px,4svh,57px) 0 clamp(24px,4svh,60px)}
+.headline,.play{width:100%;position:relative;text-align:center;z-index:2}
+.headline{grid-area:1/1;align-self:end}
+.play{grid-area:2/1;align-self:start;width:94%;max-width:465px}
+.kicker{font:800 clamp(.82rem,1.11vw,1.02rem)/1.2 Jakarta,sans-serif;color:#ffdb83;gap:14px;text-transform:uppercase;letter-spacing:.19em;text-shadow:0 2px 6px #261335}
+.kicker .ic{width:1.45em;height:1.45em;stroke-width:1.5}
+h1{position:relative;width:104%;margin:clamp(5px,.96svh,12px) 0 0 -3.5%;filter:drop-shadow(0 8px 9px #1603216e)}
+h1 img{display:block;width:100%;height:auto}
+.intro{font:500 clamp(1.025rem,1.33vw,1.27rem)/1.52 Inter,sans-serif;color:#f4ecff;letter-spacing:-.017em;margin:clamp(16px,2.35svh,26px) auto clamp(19px,2.95svh,31px);text-shadow:0 1px 7px #130128}
+.intro b{color:white;font-weight:740}
+.field,.primary,.progress #statusLine{height:clamp(54px,7.1vh,66px);width:100%;border-radius:15px;gap:12px}
+.field{border:1px solid #c798fa99;background:linear-gradient(110deg,#29203de3,#211330e6);box-shadow:0 4px 16px #10021935,inset 0 1px 4px #12091b7a;transition:.2s;padding:0 20px}
+.field .ic{color:#d8c0fa;width:22px;height:22px;stroke-width:1.7}
+.field:focus-within{box-shadow:0 0 0 4px #ba80ff45;border-color:#d8acff}
+.field:has([aria-invalid=true]){border-color:#ffb2bc}
+input{min-width:0;flex:1;height:100%;border:0;background:transparent;outline:0!important;padding:0 2px;font-size:1.03rem;font-weight:450;letter-spacing:-.01em;caret-color:var(--yellow)}
+input::placeholder{color:#c7bad7;opacity:1}
+input:-webkit-autofill{-webkit-background-clip:text;-webkit-text-fill-color:white;transition:background-color 20000s}
+.primary{font:800 clamp(1.1rem,1.45vw,1.33rem)/1.2 Jakarta,Inter,sans-serif;letter-spacing:-.02em;position:relative;isolation:isolate;overflow:hidden;transition:.2s;background:linear-gradient(180deg,#ffef9c 0%,#ffcd4d 48%,#ffb62e 98%);color:#38124e;border:1px solid #ffea92;box-shadow:0 4px 0 #bc660d,0 8px 14px #13042577,0 0 28px #ffa12030,inset 0 2px 0 #fff7d995;text-shadow:0 1px 0 #fff5ab9e}
+.primary .ic{stroke-width:2.3;width:1.2em;height:1.2em}
+.primary:before{content:"";position:absolute;top:-25%;width:18%;height:150%;background:linear-gradient(100deg,transparent,#fff7 55%,transparent);animation:sheen 6s ease-in-out infinite;z-index:-1;transform:skew(-26deg)}
+@keyframes sheen{0%,64%{left:-45%}87%,100%{left:127%}}
+.primary:hover:not(:disabled){filter:brightness(1.065);transform:translateY(-2px)}
+.primary:disabled{filter:saturate(.8)}
+.play .primary{margin-top:14px}
+.limit{gap:7px;margin:clamp(18px,2.7svh,27px) 0 0;font-size:clamp(.796rem,1.01vw,.9rem);font-weight:500;letter-spacing:-.012em;color:#f1e6fe;text-shadow:0 1px 5px #110322,0 0 12px #110322}
+.limit .ic{color:#ead8ff;stroke-width:2}
+#formError,#modalError{font-size:.925rem;color:#ffe3c4;margin-top:16px;font-weight:600}
+.progress #statusLine{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;letter-spacing:-.01em;font-size:1.04rem}
+#statusLine strong{font-size:1.24rem;color:#ffde86}
+#statusLine small{font-weight:500;font-size:.91rem;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+footer{font-size:.875rem;font-weight:540;padding:17px 0 clamp(21px,3vh,35px);color:white;text-shadow:0 1px 6px #08011d,0 1px 12px #08011d}
+footer:after{content:"";position:absolute;z-index:-1;bottom:0;height:138%;width:100vw;left:50%;transform:translateX(-50%);background:linear-gradient(transparent,#0d032475 50%,#0d0324a8);pointer-events:none}
+footer button,footer a{text-shadow:inherit;padding:6px 0}
+.dates{gap:9px}
+.dates svg{color:#ffe4a7}
+.legal{gap:23px}
+.demo{font-size:.8125rem;color:#efddff;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+footer button:hover,footer a:hover,.alt:hover{text-decoration:underline;text-underline-offset:4px;color:#ffdc7d}
+
+/* Optional live title, activated by the headline setting in campaign.js */
+.custom-title {
+  font: 900 clamp(2.3rem, 5vw, 5rem)/.99 Inter, sans-serif;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  transform: skewX(-6deg);
+  text-shadow: 0 .06em #8b63a9, 0 .1em .12em #240c3d;
+  margin-block: .25em;
+  overflow-wrap: anywhere;
+}
+.custom-title span {display:block}
+.custom-title span:last-child {color:var(--yellow);text-shadow:0 .06em #aa5416, 0 .12em .14em #260c39}
+@media (max-width:820px) {
+  .custom-title { font-size:clamp(2rem,9.4vw,3.65rem) }
+}
+
+</style>
+<style>
+/* Prize wheel, lights, pointer, prize icons and raccoon */
+.stage{position:relative;grid-area:1/2/3/3;display:flex;flex-direction:column;width:100%;align-items:center;justify-content:center;align-self:center;padding-top:2.4%;isolation:isolate}
+.wheel{width:var(--rim);position:relative;flex-shrink:0;aspect-ratio:1;container-type:inline-size;isolation:isolate}
+.contact{position:absolute;z-index:-2;bottom:-7%;left:-4%;width:110%;border-radius:50%;height:14%;background:radial-gradient(ellipse closest-side,#0e031df0 1%,#160235a3 53%,transparent);filter:blur(6px)}
+.wheel:before{position:absolute;content:"";inset:-12%;z-index:-3;border-radius:50%;background:radial-gradient(#b344fd69 20%,#b14bff84 51%,#ad48ff40 60%,transparent 70%);pointer-events:none}
+.outer,.velvet,.inner,.disk,.slices,#sectors,.hub,.hubFace,.lamps{position:absolute;border-radius:50%}
+.outer{inset:0;background:var(--gold);box-shadow:0 1.25cqw 0 #6e330b,0 .9cqw .4cqw .3cqw #2c062f,0 1.6cqw 1.5cqw #100022ad,0 0 1.8cqw #fed57689, inset 0 .32cqw .25cqw .15cqw #fffbdb,inset 0 -.4cqw .4cqw #de790ecc}
+.velvet{inset:1.22%;background:radial-gradient(circle,#45125a 62%,#320548 66%,#712d70 67.9%,#260128 70%);border:.25cqw solid #8e4312;box-shadow:inset 0 0 .6cqw .12cqw #32112c,0 0 .27cqw .1cqw #f7c962}
+.inner{inset:5.55%;background:var(--gold);box-shadow:0 0 0 .19cqw #ffe199,0 0 0 .48cqw #a95d1d,0 0 0 .65cqw #ffdf89,0 .46cqw 1cqw .35cqw #24021a,inset 0 .29cqw .22cqw #fffdcb}
+.disk{inset:1.38%;background:#501592;overflow:hidden;transform:rotate(0deg)}
+.disk:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 .8cqw #220331e0,inset 0 0 2.1cqw #24003294;pointer-events:none}
+.slices{inset:0;background:radial-gradient(circle at center,#26083799 10%,transparent 46%,#ff87f611 69%,#30003922 96%),repeating-conic-gradient(from -22.5deg,#8129bd 0deg,#b342eb 21deg,#7424bc 45deg,#2e0b58 45deg,#431377 68deg,#2b0958 90deg)}
+#sectors{inset:0}
+.sector{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;transform:rotate(var(--rot));color:#fff;pointer-events:none}
+.sector:before{content:"";transform-origin:center bottom;bottom:50%;height:50%;width:.38cqw;position:absolute;background:linear-gradient(90deg,#f9b746,#ffedbb 48%,#ffb940);transform:rotate(22.5deg);box-shadow:0 0 .4cqw #7a2d4780}
+.token{display:block;width:13.6cqw;height:13.6cqw;margin-top:6cqw;background-image:url("/spinwheel/assets/d4c6b2ec45.webp");background-repeat:no-repeat;background-size:200% 200%;filter:drop-shadow(0 .5cqw .5cqw #2300228a)}
+.gift{background-position:0 0}
+.ticket{background-position:100% 0}
+.reset{background-position:0 100%}
+.flake{background-position:100% 100%}
+.sector .flake{width:9cqw;height:9cqw;margin-top:7.8cqw;margin-bottom:1.65cqw}
+.sector .ticket{width:14.5cqw;height:14.5cqw;margin-top:5.65cqw}
+.sector .reset{width:12.5cqw;height:12.5cqw;margin-top:6.8cqw}
+.sector b{font:900 3.45cqw/.98 Inter,sans-serif;letter-spacing:-.035em;text-shadow:0 .3cqw .42cqw #28042f85;text-transform:uppercase;text-align:center}
+.sector b span{display:block;font-size:2.77cqw;letter-spacing:-.015em;margin-top:.38cqw}
+.sector .ticket+b{font-size:4.4cqw;color:#fff5b0;line-height:.94}
+.sector .flake+b{font-size:2.72cqw;letter-spacing:.012em;line-height:1.03;color:#eee5ff}
+.sector .flake+b span{font-size:2.72cqw}
+.sector .reset+b span{font-size:3.25cqw}
+.lamps{inset:0}
+.lamp{position:absolute;left:var(--xx);top:var(--yy);height:2.08%;width:2.08%;transform:translate(-50%,-50%);background:radial-gradient(circle at 43% 37%,#fff 13%,#fffddd 40%,#ffe9a3 60%,#ffc03e 80%);border-radius:50%;box-shadow:0 0 .1cqw .1cqw #ffdf69,0 0 .38cqw .18cqw #fdc242,0 0 1.2cqw .4cqw #f90b,0 0 2cqw .55cqw #ffb0376b;animation:marquee 2s ease-in-out infinite alternate}
+.lamp:nth-child(even){animation-delay:-2s}
+@keyframes marquee{from{filter:brightness(.95)}to{filter:brightness(1.18)}}
+.running .lamp{animation:chase .55s ease-in-out var(--offset) infinite}
+@keyframes chase{0%,100%{opacity:.53}34%{opacity:1;filter:brightness(1.5)}}
+.pin{position:absolute;top:-5.1%;width:13.6%;left:43.2%;z-index:2;filter:drop-shadow(0 .8cqw .65cqw #1c0029a8);transform-origin:50% 33%;pointer-events:none}
+.pin img{display:block;width:100%;height:auto}
+.hub{inset:38.3%;background:var(--gold);box-shadow:inset 0 .38cqw .18cqw #fffbce,inset 0 -.58cqw .4cqw #a0480a,0 .85cqw .54cqw #32123fba,0 0 0 .34cqw #642706,0 0 0 .56cqw #ffe48e;transition:scale .18s}
+.hub:hover:not(:disabled){scale:1.05}
+.hubFace{inset:8.7%;background:radial-gradient(ellipse at 50% 22%,#9c49d4,#4a1078 60%,#280442 95%);box-shadow:inset 0 .48cqw .7cqw #1d002dd9,0 0 0 .26cqw #6e2811,inset 0 -.35cqw .11cqw #ec9bff88;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.6cqw}
+.symbol{width:40%;display:block;filter:drop-shadow(0 .25cqw .2cqw #350532)}
+#hubLabel{font:900 3.34cqw/1 Inter,sans-serif;letter-spacing:.018em;color:white;text-shadow:0 .35cqw .35cqw #260435}
+.mascot{display:block;position:absolute;width:42%;height:auto;bottom:-7%;right:-19.8%;pointer-events:none;filter:drop-shadow(0 1.5cqw 1.4cqw #130523ad);z-index:3}
+.counter{position:relative;gap:13px;height:42px;padding:0 18px;margin-top:clamp(15px,2.5vh,27px);background:linear-gradient(180deg,#321b50fa,#160c2ff7);border-color:#dbab587c;box-shadow:inset 0 1px 0 #fff2,0 4px 14px #21062360;font-size:.95rem;font-weight:700;letter-spacing:-.01em}
+.pips{gap:6px;padding-right:13px;height:17px;border-right:1px solid #f8ddff47}
+.pips i{display:block;border-radius:100%;width:12px;height:12px;background:radial-gradient(circle at 40% 30%,#fffee3,#ffcd52 47%,#ea8a0c 83%);border:1px solid #ffe295;box-shadow:0 0 7px #ffc24866}
+.pips i.spent{background:#4d385e;border:1px solid #76588d;box-shadow:none}
+
+</style>
+<style>
+/* Dialog boxes and small screens */
+
+dialog{position:fixed;inset:0;overflow:visible;width:min(450px,92vw);padding:0;border:0;background:none;color:white}
+dialog::backdrop{background:#0b001cc4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal{position:relative;overflow:auto;max-height:91svh;scrollbar-width:thin;scrollbar-color:#734ca3 transparent;border:1px solid #ddb1ff69;border-radius:28px;padding:32px 34px;background:radial-gradient(ellipse at top,#552286a6,transparent 61%),linear-gradient(158deg,#2b104c,#140827);box-shadow:0 20px 80px #09001fd6,0 0 55px #aa47ff2e,inset 0 1px 0 #ffffff35;text-align:center}
+dialog[open] .modal{animation:show .32s cubic-bezier(.2,.75,.3,1.15)}
+@keyframes show{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#celebrate{position:fixed;pointer-events:none;inset:0;width:100vw;height:100svh;z-index:2}
+.close{height:35px;width:35px;position:absolute;top:14px;right:14px}
+.close .ic{width:19px}
+#popArt .token{width:98px;height:98px;filter:drop-shadow(0 6px 16px #ffb70e40);margin:0 auto 12px}
+#popArt .ic{width:37px;height:37px;color:#ffde8c;stroke-width:1.55;margin:12px auto 15px}
+.modalKicker{font:800 .8rem/1.3 Jakarta,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin:0 0 8px}
+h2{font:800 clamp(1.75rem,3.8vw,2.15rem)/1.11 Jakarta,sans-serif;letter-spacing:-.04em;outline:none}
+#bodyCopy{font-size:1rem;color:#f2e8ff;line-height:1.55;letter-spacing:-.012em}
+#bodyCopy p{margin:14px auto 0}
+#bodyCopy .fine{font-size:.86rem;color:#d4bddf;line-height:1.5}
+#bodyCopy .details{text-align:left;font-size:.96rem;margin-top:19px}
+#bodyCopy strong{color:#fff}
+#bodyCopy ol{padding:0;list-style:none;counter-reset:steps;margin-top:22px;text-align:left}
+#bodyCopy li{counter-increment:steps;display:grid;grid-template-columns:auto 1fr;gap:13px;margin-bottom:17px}
+#bodyCopy li:before{content:counter(steps);font-size:.875rem;font-weight:800;color:var(--yellow);background:#ffffff12;border:1px solid #efc17766;display:grid;place-items:center;width:31px;height:31px;border-radius:50%}
+#bodyCopy li strong{display:block;margin-bottom:3px}
+#bodyCopy li:last-child{margin-bottom:0}
+.code{display:flex;gap:5px;align-items:center;justify-content:center;margin-top:20px;padding:13px 8px;border:1px dashed #ffda77aa;background:#16072bb3;border-radius:13px;color:var(--yellow)}
+.code code{font-size:1.14rem;letter-spacing:.01em;font-weight:650;user-select:all}
+.code button{display:grid;place-items:center;width:36px;height:36px}
+.modal .primary{height:54px;margin-top:24px;font-size:1.1rem}
+.alt{margin:21px auto 0;color:#e4d3f9;min-height:30px;font-size:.925rem;font-weight:600}
+@media (min-width:821px) and (max-height:710px){
+ :root{--rim:min(42vw,65svh);--frame:min(90vw,1300px)}
+ header{padding:15px 0 4px}
+ .brand{width:156px}
+ main{padding:18px 0 14px;width:min(83.5vw,max(156svh,810px))}
+ .intro{font-size:1rem;margin:11px auto 15px;line-height:1.35}
+ .field,.primary,.progress #statusLine{height:49px;border-radius:13px}
+ .limit{margin-top:15px;font-size:.8rem}
+ .play .primary{margin-top:11px}
+ h1{max-width:62vh;margin:0 auto}
+ .kicker{font-size:.82rem}
+ .counter{height:37px;margin-top:14px}
+ footer{padding:9px 0 13px}
+}
+@media (min-width:821px) and (max-width:1050px){
+ :root{--frame:91vw;--rim:44.3vw}
+ main{width:86vw;grid-template-columns:44% 51%}
+ .intro{font-size:1rem}
+ .play{width:100%}
+ .limit{font-size:.775rem}
+ .mascot{width:38%;right:-15.7%}
+ .legal{gap:12px}
+ footer{font-size:.835rem}
+}
+@media (max-width:820px){
+ :root{--frame:min(91vw,630px);--rim:min(76.5vw,42.5svh,422px)}
+ .scene{min-height:100svh}
+ .sky{background-size:cover,auto 78%;background-position:center,center bottom;background-color:#10051d}
+ .sky:after{position:absolute;content:"";inset:0;background:linear-gradient(180deg,#0d021e 0%,#100420 18%,transparent 36%,transparent 73%,#13042436 86%,#10022587)}
+ .glow{background:radial-gradient(ellipse 69% 37% at 50% 52%,#b046d475,transparent 96%),radial-gradient(ellipse 69% 30% at 50% 19%,#55177070,transparent)}
+ header{padding:18px 0 9px}
+ .brand{width:clamp(127px,31vw,175px)}
+ nav{gap:8px}
+ .baubles{transform:translateY(-6%)}
+ .baubles img{width:32vw}
+ .glass{height:38px;font-size:.85rem;gap:6px;padding:0 13px}
+ .round{padding:0;width:38px}
+ .round .ic{width:18px;height:18px}
+ main{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(13px,2svh,25px) 0 0}
+ .headline,.play{width:min(89vw,425px);align-self:center}
+ .kicker{font-size:clamp(.75rem,2.6vw,.89rem);gap:10px;letter-spacing:.17em}
+ h1{width:min(66vw,31svh,330px);margin:2px auto 0;left:-1.3%}
+ .intro{margin:10px auto 0;font-size:clamp(.95rem,3.7vw,1.095rem);line-height:1.4}
+ .stage{order:2;padding-top:calc(var(--rim) * .055 + 16px)}
+ .play{order:3;margin-top:16px}
+ .mascot{right:-14%;bottom:-5%;width:36.5%}
+ .counter{font-size:.86rem;height:35px;padding:0 14px;gap:10px;margin-top:10px}
+ .pips{gap:5px;padding-right:10px;height:15px}
+ .pips i{width:10px;height:10px}
+ .field,.primary,.progress #statusLine{height:clamp(50px,6.35svh,59px);border-radius:13px}
+ .field{padding:0 16px}
+ .primary{font-size:1.1rem}
+ .field .ic{width:20px;height:20px}
+ input{font-size:1rem}
+ .play .primary{margin-top:12px}
+ .limit{margin-top:17px;font-size:.79rem;gap:5px}
+ .limit .ic{width:15px;height:15px}
+ footer{padding:22px 0 max(env(safe-area-inset-bottom),14px);gap:5px 16px;justify-content:center;flex-wrap:wrap;letter-spacing:-.015em;font-size:.8rem}
+ .demo{position:static;transform:none;order:3;flex-basis:100%;font-size:.76rem}
+ .legal{gap:14px}
+ .dates{gap:5px}
+ .dates svg{height:14px;width:14px}
+ footer:after{height:110%}
+}
+@media (max-width:560px){
+ :root{--rim:min(76vw,max(294px,37.5svh))}
+ .baubles img{display:none}
+ .sky{background-size:cover,auto 58%;background-position:center,center 62%;background-color:#10051d}
+ .sky:after{background:linear-gradient(#0d021e 0%,#100420 24%,transparent 40%,transparent 73%,#18072c 84%,#0c0218 100%)}
+ .glow{background:radial-gradient(ellipse 67% 31% at 50% 51%,#b048e76b,transparent 96%),radial-gradient(ellipse 70% 27% at 50% 18%,#491e70a8,transparent)}
+ .mascot{width:39%;right:-15%;bottom:-5.2%}
+ footer{font-size:.77rem;gap:4px 12px;padding:16px 0 max(env(safe-area-inset-bottom),10px)}
+ .legal{gap:12px}
+}
+@media (max-width:390px){
+ .brand{width:122px}.glass{font-size:.8125rem}.limit{font-size:.75rem}
+ .legal{gap:14px}
+ .modal{padding:24px 19px}
+}
+@media (max-width:355px){
+ nav{gap:5px}.brand{width:108px}.glass:not(.round){padding:0 10px}.limit{font-size:.75rem;letter-spacing:-.028em}
+ .wide{display:none}
+ .intro{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4 5.8 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.8l5.2 4zM17 9.5l5 5m0-5-5 5"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 5.8 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.8l5.2 4zM15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.75 2.45Q12 12.4 12 14m0 3h.01"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6"/></symbol>
+ <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="10.8" rx="2.8"/><path d="M7 10.8V7a5 5 0 0 1 9.9-.95M12 15.3v2.3"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="10.5" rx="2.4"/><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5M12 15v2.2"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4.5" rx="1.2"/><path d="M4 12.5v8.8h16v-8.8M12 8v13M12 8S10 1 6.6 2.7C3.5 4.3 6 8 8 8zm0 0s2-7 5.4-5.3C20.5 4.3 18 8 16 8z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8.5 3.6V11c0 5.8-4.1 8.8-8.5 11-4.4-2.2-8.5-5.2-8.5-11V5.6zM8.5 12l2.3 2.3 4.9-5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.8 9.3 18 20 6.5"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18m-13 5h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+ <symbol id="i-spin" viewBox="0 0 24 24"><path d="M21 10A9 9 0 1 0 20 17M21 4v6h-6"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4c0-.7-.7-1.3-1.5-1.3H5A2.2 2.2 0 0 0 2.8 5v9c0 .8.5 1.5 1.2 1.5h1"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11m-19 0 19-11M9 3.5 12 6l3-2.5m-6 17 3-2.5 3 2.5M3.2 10.4l3.6-1.5L6.4 5M17.6 19l-.4-3.9 3.6-1.5M3.2 13.6l3.6 1.5-.4 3.9M17.6 5l-.4 3.9 3.6 1.5"/></symbol>
+</defs>
+</svg>
+<div class="scene" id="scene">
+ <div class="sky" aria-hidden="true"></div>
+ <div class="glow" aria-hidden="true"></div>
+ <canvas id="snow" aria-hidden="true"></canvas>
+ <div class="baubles" aria-hidden="true"><img src="/spinwheel/assets/03e251b90f.svg" alt=""></div>
+ <header>
+  <a class="brand" href="https://ckpropfirm.com/en" target="_blank" rel="noopener noreferrer" aria-label="Visit CK Propfirm"><img src="/spinwheel/assets/644f127dbd.svg" alt=""></a>
+  <nav aria-label="Game controls">
+   <button class="glass round" id="audioBtn" type="button" aria-label="Turn sound on" aria-pressed="false" title="Turn sound on"><svg class="ic"><use href="#i-mute"/></svg></button>
+   <button class="glass" id="helpBtn" type="button"><svg class="ic"><use href="#i-info"/></svg>How to play</button>
+  </nav>
+ </header>
+ <main>
+  <!-- Campaign headline, artwork and description -->
+  <div class="headline">
+    <div class="kicker"><svg class="ic"><use href="#i-flake"/></svg>Christmas giveaway<svg class="ic"><use href="#i-flake"/></svg></div>
+    <h1><img width="1100" height="550" src="/spinwheel/assets/9806183385.webp" alt="Spin the Wheel"></h1>
+    <p class="intro">Win a <b>free account</b>, a <b>free reset</b> or a<br class="wide"> <b>discount code</b> for your next challenge.</p>
+  </div>
+  <!-- Email entry and remaining attempts -->
+  <section class="play" aria-label="Giveaway entry">
+    <form id="entry" novalidate>
+     <div class="field">
+      <svg class="ic"><use href="#i-mail"/></svg>
+      <label for="email" class="sr">Email address</label>
+      <input type="email" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" id="email" placeholder="Enter your email address" required aria-describedby="formError">
+     </div>
+     <button class="primary" id="unlockBtn" type="submit"><svg class="ic"><use href="#i-unlock"/></svg><span>Unlock up to 4 spins</span></button>
+    </form>
+    <div class="progress" id="unlocked" hidden>
+      <div id="statusLine" role="status"></div>
+      <button id="playBtn" class="primary" type="button"><svg class="ic"><use href="#i-spin"/></svg><span>Spin the wheel</span></button>
+    </div>
+    <p id="formError" role="alert" hidden></p>
+    <div class="limit"><svg class="ic"><use href="#i-shield"/></svg><span>Up to 4 spins per email and IP. Stop at the first win.</span></div>
+  </section>
+  <!-- Prize wheel and mascot -->
+  <section class="stage" aria-label="Christmas prize wheel">
+   <div class="wheel">
+    <div class="contact"></div>
+    <div class="outer">
+      <div class="velvet"></div>
+      <div class="lamps" id="lamps" aria-hidden="true"></div>
+      <div class="inner">
+       <div class="disk" id="disk">
+        <div class="slices"></div>
+        <div id="sectors"></div>
+       </div>
+      </div>
+      <button id="hub" class="hub" type="button" aria-label="Enter email to unlock your spins">
+       <span class="hubFace"><span class="symbol"><img src="/spinwheel/assets/2c07d7211f.svg" alt=""></span><span id="hubLabel">SPIN</span></span>
+      </button>
+    </div>
+    <div class="pin" aria-hidden="true"><img src="/spinwheel/assets/b329fb30a0.svg" alt=""></div>
+    <img alt="" aria-hidden="true" width="680" height="680" class="mascot" src="/spinwheel/assets/65b4dc9c1f.webp">
+   </div>
+   <div class="counter" id="counter" aria-label="4 spins left">
+    <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span id="remaining">4 spins left</span>
+   </div>
+  </section>
+ </main>
+ <footer>
+  <div class="dates"><svg class="ic"><use href="#i-cal"/></svg><time>18–31 December 2026</time></div>
+   <div class="legal"><button id="rulesBtn" type="button">Giveaway rules</button><a href="https://ckpropfirm.com/en/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a></div>
+ </footer>
+</div>
+<dialog id="pop" aria-labelledby="popTitle">
+ <canvas id="celebrate" aria-hidden="true"></canvas>
+ <div class="modal">
+  <button class="glass round close" id="close" aria-label="Close dialog" type="button"><svg class="ic"><use href="#i-x"/></svg></button>
+  <div id="popArt" aria-hidden="true"></div>
+  <div class="modalKicker" id="preTitle"></div>
+  <h2 id="popTitle" tabindex="-1"></h2>
+  <div id="bodyCopy"></div>
+  <p role="alert" id="modalError" hidden></p>
+  <button type="button" class="primary" id="modalAction"><span>Continue</span></button>
+  <button class="alt" type="button" id="altAction" hidden></button>
+ </div>
+</dialog>
+<script>
+// Wedge labels, clockwise from the pointer. Results, odds, codes and limits are
+// decided on the server (lib/spinwheel/config.ts), whose SECTORS must match this order.
+const campaign = {
+  // Leave headline empty to use the original illustrated title.
+  // For live text, use a pair such as ['Christmas', 'Spin & Win'].
+  headline: [],
+  entryButton: 'Unlock up to {count} spins',
+  dates: '18–31 December 2026',
+  maxSpins: 4,
+  sectors: [
+    { icon: 'gift',   line1: 'Free',     line2: 'account', result: 'A free challenge account' },
+    { icon: 'flake',  line1: 'Try',      line2: 'again' },
+    { icon: 'ticket', line1: '85%',      line2: 'off',     result: '85% off a challenge' },
+    { icon: 'flake',  line1: 'Try',      line2: 'again' },
+    { icon: 'reset',  line1: 'Free',     line2: 'reset',   result: 'A free challenge reset' },
+    { icon: 'flake',  line1: 'Try',      line2: 'again' },
+    { icon: 'ticket', line1: '90%',      line2: 'off',     result: '90% off a challenge' },
+    { icon: 'flake',  line1: 'Try',      line2: 'again' }
+  ]
+};
+
+</script>
+<script>
+/* Live game. The server (/api/spinwheel) decides every result, enforces the
+   spin limit per email and IP, and records prizes; this script only asks it
+   and animates the wheel to the wedge it returns. */
+(() => {
+  'use strict';
+  const { maxSpins, sectors, dates } = campaign;
+  const API = '/api/spinwheel';
+  const byId = id => document.getElementById(id);
+  const $ = selector => document.querySelector(selector);
+  const modal = byId('pop');
+  const entry = byId('entry');
+  const email = byId('email');
+  const hub = byId('hub');
+  const spinButton = byId('playBtn');
+  const disk = byId('disk');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const state = { entered: false, email: '', left: maxSpins, win: null, busy: false, rotation: 0, blockedMessage: '' };
+  const left = () => state.win ? 0 : Math.max(0, state.left);
+  const remaining = () => left() + (left() === 1 ? ' spin left' : ' spins left');
+  const node = (tag, name, content) => {
+    const part = document.createElement(tag);
+    if (name) part.className = name;
+    if (content !== undefined) part.textContent = content;
+    return part;
+  };
+
+  // The CSS wheel uses eight equal wedges, labelled from campaign above.
+  sectors.forEach((sector, index) => {
+    const slice = node('div', 'sector');
+    slice.style.setProperty('--rot', index * 360 / sectors.length + 'deg');
+    const label = node('b', '', sector.line1);
+    label.append(node('span', '', sector.line2));
+    slice.append(node('span', 'token ' + sector.icon), label);
+    byId('sectors').append(slice);
+  });
+  for (let i = 0; i < 40; i++) {
+    const lamp = node('i', 'lamp');
+    const angle = i * Math.PI / 20;
+    lamp.style.setProperty('--xx', 50 + Math.cos(angle) * 46.55 + '%');
+    lamp.style.setProperty('--yy', 50 + Math.sin(angle) * 46.55 + '%');
+    lamp.style.setProperty('--offset', (i % 5) * -.11 + 's');
+    byId('lamps').append(lamp);
+  }
+  for (let i = 0; i < maxSpins; i++) {
+    if (i === 0) $('.pips').replaceChildren();
+    $('.pips').append(node('i'));
+  }
+  $('time').textContent = dates;
+  if (campaign.headline.length) {
+    const heading = $('h1');
+    heading.classList.add('custom-title');
+    heading.replaceChildren(...campaign.headline.map(line => node('span', '', line)));
+  }
+  $('#unlockBtn span').textContent = campaign.entryButton.replace('{count}', maxSpins);
+  $('.limit span').textContent = 'Up to ' + maxSpins + ' spins per email and IP. Stop at the first win.';
+
+  // Sound effects are silent until the visitor turns them on.
+  let sound = false, audio;
+  function note(frequency, delay = 0) {
+    if (!sound || !audio) return;
+    const oscillator = audio.createOscillator(), gain = audio.createGain();
+    const start = audio.currentTime + delay;
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(.045, start);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + .22);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + .23);
+  }
+  byId('audioBtn').onclick = function () {
+    if (!window.AudioContext) { this.hidden = true; return; }
+    audio ||= new AudioContext();
+    audio.resume();
+    sound = !sound;
+    this.title = sound ? 'Turn sound off' : 'Turn sound on';
+    this.setAttribute('aria-label', this.title);
+    this.setAttribute('aria-pressed', String(sound));
+    this.querySelector('use').setAttribute('href', sound ? '#i-sound' : '#i-mute');
+    if (sound) note(660);
+  };
+
+  async function call(action) {
+    let res, data = null;
+    try {
+      res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, email: state.email }) });
+      data = await res.json();
+    } catch {
+      throw new Error('Connection problem. Check your connection and try again.');
+    }
+    if (!res.ok || !data || !data.ok) {
+      const error = new Error((data && data.error) || 'Something went wrong. Please try again.');
+      error.data = data;
+      throw error;
+    }
+    return data;
+  }
+  function apply(data) {
+    if (!data) return;
+    if (typeof data.left === 'number') state.left = data.left;
+    if (data.win) state.win = data.win;
+    state.blockedMessage = data.message || '';
+  }
+
+  function show({ tag, title, icon, text, action = 'Close', next, extra, code }) {
+    byId('preTitle').textContent = tag;
+    byId('popTitle').textContent = title;
+    byId('popArt').replaceChildren(node('span', 'token ' + icon));
+    const parts = text.map(line => node('p', '', line));
+    if (code) {
+      const box = node('div', 'code');
+      const value = node('code', '', code);
+      const copy = node('button');
+      copy.type = 'button';
+      copy.setAttribute('aria-label', 'Copy code');
+      copy.innerHTML = '<svg class="ic"><use href="#i-copy"/></svg>';
+      copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(code); } catch { getSelection().selectAllChildren(value); }
+        copy.setAttribute('aria-label', 'Copied');
+        copy.innerHTML = '<svg class="ic"><use href="#i-check"/></svg>';
+      };
+      box.append(value, copy);
+      parts.push(box);
+    }
+    byId('bodyCopy').replaceChildren(...parts);
+    $('#modalAction span').textContent = action;
+    byId('modalAction').onclick = () => { modal.close(); if (next) next(); };
+    byId('altAction').hidden = !extra;
+    byId('altAction').textContent = extra || '';
+    byId('altAction').onclick = () => modal.close();
+    if (!modal.open) modal.showModal();
+    byId('popTitle').focus({ preventScroll: true });
+  }
+  byId('close').onclick = () => modal.close();
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  byId('helpBtn').onclick = () => show({
+    tag: 'Christmas giveaway', title: 'How to play', icon: 'gift',
+    text: ['Enter your email address to unlock the wheel, then select Spin and watch the gold pointer.',
+      'A snowflake uses one spin. A gift, ticket or reset wins a prize and ends your round.',
+      'You have up to ' + maxSpins + ' spins. Every result is decided at random on our server.'],
+    action: 'Got it'
+  });
+  byId('rulesBtn').onclick = () => show({
+    tag: dates, title: 'Giveaway rules', icon: 'ticket',
+    text: ['Open ' + dates + '. Up to ' + maxSpins + ' spins per email address and per IP address. The first prize ends your entry, and each person can win one prize.',
+      'Prizes are a free simulated challenge account, a free challenge reset, or a discount code for a challenge. Prizes have no cash value and cannot be exchanged.',
+      'Results are random. We use your email address only to run this giveaway and contact winners, as described in our privacy policy. CK Propfirm may cancel entries that use multiple identities.'],
+    action: 'Back to the wheel'
+  });
+
+  function render() {
+    const done = !left();
+    entry.hidden = state.entered;
+    byId('unlocked').hidden = !state.entered;
+    byId('remaining').textContent = state.win ? 'Prize won' : remaining();
+    byId('counter').setAttribute('aria-label', byId('remaining').textContent);
+    document.querySelectorAll('.pips i').forEach((dot, i) => dot.classList.toggle('spent', i >= left()));
+    const prompt = state.busy ? 'Spinning…' : done ? 'View result' : 'Spin the wheel';
+    hub.disabled = spinButton.disabled = state.busy;
+    hub.setAttribute('aria-label', state.entered ? prompt : 'Enter email to unlock your spins');
+    byId('hubLabel').textContent = state.busy ? '•••' : state.win ? 'WON' : done ? 'END' : 'SPIN';
+    $('#playBtn span').textContent = prompt;
+    byId('statusLine').replaceChildren(
+      node('strong', '', state.busy ? 'Good luck!' : state.win ? 'You won a prize!' : done ? 'Round complete' : 'Your wheel is ready'),
+      node('small', '', state.win ? state.win.title : done ? 'No spins left' : remaining())
+    );
+  }
+  function result() {
+    const win = state.win;
+    if (win) {
+      show(win.code
+        ? { tag: 'You won!', title: win.title, icon: win.icon, code: win.code,
+            text: ['Use this code at checkout to claim your prize. We have also recorded it against ' + state.email + '.'],
+            action: 'Claim at checkout', next: () => { location.href = win.checkoutUrl; }, extra: 'Close' }
+        : { tag: 'You won!', title: win.title, icon: win.icon,
+            text: ['Your prize is recorded against ' + state.email + '. The CK Propfirm team will contact you at this address to set it up.'],
+            action: 'Back to the wheel' });
+    } else if (!left()) {
+      show({ tag: 'Round complete', title: 'No prize this time', icon: 'flake',
+        text: [state.blockedMessage || ('You used all ' + maxSpins + ' spins. Thanks for playing!')] });
+    } else {
+      show({ tag: remaining(), title: 'Try again', icon: 'flake', text: ['You landed on a snowflake. Give the wheel another spin.'],
+        action: 'Spin again', next: spin });
+    }
+  }
+  async function spin() {
+    if (state.busy) return;
+    if (!state.entered) { email.focus(); return; }
+    if (!left()) { result(); return; }
+    state.busy = true;
+    render();
+    let data;
+    try {
+      data = await call('spin');
+    } catch (error) {
+      state.busy = false;
+      apply(error.data);
+      render();
+      show({ tag: 'Christmas giveaway', title: 'Spin not counted', icon: 'flake', text: [error.message] });
+      return;
+    }
+    const index = data.sector;
+    const target = (360 - index * 360 / sectors.length) % 360;
+    const start = state.rotation;
+    const finish = start + 5 * 360 + (target - start % 360 + 360) % 360;
+    $('.wheel').classList.add('running');
+    note(390);
+    try {
+      if (!reducedMotion.matches && disk.animate) {
+        const motion = disk.animate(
+          [{ transform: 'rotate(' + start + 'deg)' }, { transform: 'rotate(' + finish + 'deg)' }],
+          { duration: 3700, easing: 'cubic-bezier(.12,.65,.08,1)' }
+        );
+        await motion.finished.catch(() => {});
+      }
+    } finally {
+      state.rotation = target;
+      disk.style.transform = 'rotate(' + target + 'deg)';
+      apply(data);
+      state.busy = false;
+      $('.wheel').classList.remove('running');
+      render();
+      if (state.win) [523, 659, 784, 1047].forEach((f, i) => note(f, i * .09));
+      else note(330);
+      result();
+    }
+  }
+  entry.onsubmit = async event => {
+    event.preventDefault();
+    if (state.entered || state.busy) return;
+    const value = email.value.trim().toLowerCase();
+    if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      byId('formError').textContent = 'Enter a valid address, such as name@example.com.';
+      byId('formError').hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    state.email = value;
+    const button = byId('unlockBtn');
+    button.disabled = true;
+    try {
+      const data = await call('enter');
+      apply(data);
+      state.entered = true;
+      render();
+      // A returning winner, or someone out of spins, sees where they stand straight away.
+      if (state.win || !left()) result(); else spinButton.focus({ preventScroll: true });
+    } catch (error) {
+      byId('formError').textContent = error.message;
+      byId('formError').hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  email.oninput = () => {
+    byId('formError').hidden = true;
+    email.removeAttribute('aria-invalid');
+  };
+  hub.onclick = spin;
+  spinButton.onclick = spin;
+  render();
+
+  // Snow is decorative. Keep it still if the visitor requests reduced motion.
+  const snow = byId('snow'), ctx = snow.getContext('2d');
+  const flakes = Array.from({length:100}, () => [Math.random(), Math.random(), .6 + Math.random()*1.5, Math.random()*12]);
+  let frame;
+  function paint(time) {
+    const width=snow.width, height=snow.height;
+    ctx.clearRect(0,0,width,height);
+    for (const [x,y,r,phase] of flakes) {
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,246,255,' + (.2+r*.15) + ')';
+      ctx.arc(x*width+Math.sin(phase+time*.00045)*14, (y*height+time*r*.012)%height, r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    if (!reducedMotion.matches && !document.hidden) frame=requestAnimationFrame(paint);
+  }
+  function resize() {
+    cancelAnimationFrame(frame);
+    snow.width=snow.clientWidth; snow.height=snow.clientHeight;
+    paint(0);
+  }
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',resize);
+  reducedMotion.addEventListener('change',resize);
+  resize();
+})();
+
+</script>
+</body>
+</html>
