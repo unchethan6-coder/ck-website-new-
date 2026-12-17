@@ -72,7 +72,8 @@
     "symbolSpecs": "Symbol-Spezifikationen",
     "symbolSpecsDesc": "Live-Spreads, Kontraktgrößen & Handelsbedingungen",
     "economicCalendar": "Wirtschaftskalender",
-    "economicCalendarDesc": "Marktbewegende Termine in Ihrer Zeitzone"
+    "economicCalendarDesc": "Marktbewegende Termine in Ihrer Zeitzone",
+    "winRewards": "Preise gewinnen"
   },
   "hero": {
     "features": [

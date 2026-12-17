@@ -72,7 +72,8 @@
     "symbolSpecs": "सिंबल स्पेसिफिकेशन",
     "symbolSpecsDesc": "लाइव स्प्रेड, कॉन्ट्रैक्ट साइज़ और ट्रेडिंग शर्तें",
     "economicCalendar": "आर्थिक कैलेंडर",
-    "economicCalendarDesc": "आपके टाइमज़ोन में बाज़ार हिलाने वाली रिलीज़"
+    "economicCalendarDesc": "आपके टाइमज़ोन में बाज़ार हिलाने वाली रिलीज़",
+    "winRewards": "इनाम जीतें"
   },
   "hero": {
     "features": [

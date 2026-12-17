@@ -72,7 +72,8 @@
     "symbolSpecs": "مواصفات الرموز",
     "symbolSpecsDesc": "سبريد مباشر وأحجام العقود وشروط التداول",
     "economicCalendar": "المفكرة الاقتصادية",
-    "economicCalendarDesc": "إصدارات تحرّك السوق بتوقيتك"
+    "economicCalendarDesc": "إصدارات تحرّك السوق بتوقيتك",
+    "winRewards": "اربح الجوائز"
   },
   "hero": {
     "features": [

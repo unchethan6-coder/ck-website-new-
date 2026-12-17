@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Menu,
   X,
@@ -24,6 +24,7 @@ import {
   Calculator,
   CandlestickChart,
   CalendarClock,
+  Gift,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -32,6 +33,7 @@ import { GlobalSearchDialog } from "@/components/search/GlobalSearchDialog";
 import { useVipOffer } from "@/components/shared/useVipOffer";
 import { isAdLandingPath, navFromPrice } from "@/lib/adLanding";
 import { isChristmas } from "@/lib/seasonal";
+import { SPIN_CAMPAIGN } from "@/lib/spinwheel/config";
 import { SantaHat } from "@/components/fx/Snowfall";
 
 interface NavColumnItem {
@@ -62,7 +64,15 @@ export function TopNav() {
   const adLanding = isAdLandingPath(pathname);
   // Read after mount, so the server and the first client render agree.
   const [christmas, setChristmas] = useState(false);
-  useEffect(() => setChristmas(isChristmas()), []);
+  // The spin wheel link shows until the giveaway closes.
+  const [giveaway, setGiveaway] = useState(false);
+  useEffect(() => {
+    setChristmas(isChristmas());
+    setGiveaway(Date.now() < Date.parse(SPIN_CAMPAIGN.closesAt));
+  }, []);
+  const locale = useLocale();
+  // A plain link: the wheel is a standalone page, outside the app's client router.
+  const spinHref = `/${locale}/spinwheel`;
   const priceLabel = (key: string) => {
     if (adLanding) {
       const from = navFromPrice(key);
@@ -715,6 +725,18 @@ export function TopNav() {
               >
                 {t("faq" as any)}
               </Link>
+
+              {/* 6. CHRISTMAS GIVEAWAY: the spin wheel, while it runs */}
+              {giveaway && (
+                <a
+                  href={spinHref}
+                  data-od-id="desktop-nav-spinwheel"
+                  className="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5C451]/50 bg-gradient-to-r from-[#D7263D]/25 to-[#F5C451]/15 px-3 py-1.5 text-[12px] xl:text-[13px] font-bold text-[#FFE3A3] shadow-[0_0_14px_rgba(245,196,81,0.25)] transition-colors hover:border-[#F5C451] hover:text-white"
+                >
+                  <Gift size={14} aria-hidden className="text-[#F5C451]" />
+                  {t("winRewards" as any)}
+                </a>
+              )}
             </div>
 
             {/* Desktop Actions */}
@@ -987,6 +1009,20 @@ export function TopNav() {
                   <span>{t("faq" as any)}</span>
                   <ArrowRight size={14} className="opacity-40" />
                 </Link>
+
+                {giveaway && (
+                  <a
+                    href={spinHref}
+                    data-od-id="mobile-nav-spinwheel"
+                    className="flex items-center justify-between min-h-11 px-3 py-2.5 text-sm font-bold text-[#FFE3A3] rounded-lg border border-[#F5C451]/40 bg-gradient-to-r from-[#D7263D]/20 to-[#F5C451]/10 transition-colors hover:border-[#F5C451]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Gift size={15} aria-hidden className="text-[#F5C451]" />
+                      {t("winRewards" as any)}
+                    </span>
+                    <ArrowRight size={14} className="opacity-60" />
+                  </a>
+                )}
 
                 {/* Action Buttons in Mobile Drawer */}
                 <div className="pt-4 flex flex-col gap-2.5">

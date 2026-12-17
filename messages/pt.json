@@ -72,7 +72,8 @@
     "symbolSpecs": "Especificações de Símbolos",
     "symbolSpecsDesc": "Spreads ao vivo, tamanhos de contrato e condições",
     "economicCalendar": "Calendário Económico",
-    "economicCalendarDesc": "Divulgações que movem o mercado no seu fuso horário"
+    "economicCalendarDesc": "Divulgações que movem o mercado no seu fuso horário",
+    "winRewards": "Ganhe prêmios"
   },
   "hero": {
     "features": [

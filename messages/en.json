@@ -71,7 +71,8 @@
     "symbolSpecs": "Symbol Specifications",
     "symbolSpecsDesc": "Live spreads, contract sizes & trading conditions",
     "economicCalendar": "Economic Calendar",
-    "economicCalendarDesc": "Live market-moving releases in your timezone"
+    "economicCalendarDesc": "Live market-moving releases in your timezone",
+    "winRewards": "Win Rewards"
   },
   "hero": {
     "features": [
