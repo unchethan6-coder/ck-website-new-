@@ -232,7 +232,7 @@ function PayoutCard({ p }: { p: TopPayout }) {
         <p className="mt-2.5 text-[22px] font-extrabold tabular-nums tracking-tight text-white">{money}</p>
         <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-white/55">
           <BadgeCheck size={13} aria-hidden className="text-[#3DF5B0]" />
-          Verified certificate
+          Payout certificate
         </p>
       </div>
       <div className="flex items-center gap-2.5 px-3 pt-3.5 pb-2">

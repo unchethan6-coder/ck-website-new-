@@ -40,7 +40,8 @@ async function livePayouts(limit: number): Promise<TopPayout[]> {
   try {
     const all = await getPayouts();
     return all
-      .filter((p) => p.publicDisplay !== false && amountOf(p.amount) > 0)
+      // Only payouts with a published certificate image.
+      .filter((p) => p.publicDisplay !== false && Boolean(p.image?.url) && amountOf(p.amount) > 0)
       .sort((a, b) => amountOf(b.amount) - amountOf(a.amount))
       .slice(0, limit)
       .map((p) => ({
