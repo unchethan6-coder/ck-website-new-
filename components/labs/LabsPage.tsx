@@ -2,7 +2,9 @@
 
 import { useId, useState } from "react";
 import { useLocale } from "next-intl";
-import { ArrowRight, Check, FlaskConical, Loader2, Lock, Mail, MessageSquarePlus, ScrollText, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, FlaskConical, Loader2, Lock, Mail, MessageSquarePlus, ScrollText, Zap } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { CountryFlag } from "@/components/shared/CountryFlag";
 
 /**
  * CK Labs: a waitlist page for the experimental challenge programme, before
@@ -210,7 +212,76 @@ const FAQ = [
   },
 ];
 
-export function LabsPage() {
+export interface TopPayout {
+  id: number;
+  name: string;
+  amount: number;
+  currency: string;
+  countryCode: string | null;
+  countryName: string | null;
+}
+
+function PayoutCard({ p }: { p: TopPayout }) {
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", minimumFractionDigits: 2 }).format(p.amount);
+  return (
+    <li className="w-[220px] shrink-0 rounded-[22px] border border-white/[0.07] bg-[#15161C] p-2 sm:w-[236px]">
+      <div className="rounded-2xl border border-white/[0.06] bg-[#1B1C23] px-4 py-3.5">
+        <span className="inline-block rounded-md bg-gradient-to-r from-[#1E9E5A] to-[#3B4BDB] px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">
+          PAID
+        </span>
+        <p className="mt-2.5 text-[22px] font-extrabold tabular-nums tracking-tight text-white">{money}</p>
+        <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-white/55">
+          <BadgeCheck size={13} aria-hidden className="text-[#3DF5B0]" />
+          Verified certificate
+        </p>
+      </div>
+      <div className="flex items-center gap-2.5 px-3 pt-3.5 pb-2">
+        <CountryFlag code={p.countryCode} name={p.countryName} size={22} />
+        <span className="truncate text-[15px] font-semibold text-white">{p.name}</span>
+      </div>
+    </li>
+  );
+}
+
+/** Highest published payouts, scrolling without end. Pauses on hover. */
+function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
+  if (payouts.length < 3) return null;
+  // Two copies side by side: the track slides one copy's width, then repeats seamlessly.
+  const loop = [...payouts, ...payouts];
+  return (
+    <section className="relative py-20" aria-labelledby="labs-payouts">
+      <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <p className="font-mono text-[11px] tracking-[0.3em] text-[#3DF5B0] uppercase">Proof, not promises</p>
+        <h2 id="labs-payouts" className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
+          Our biggest payouts so far
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-white/60">
+          Labs is new. The team behind it isn't. These are the largest rewards paid to traders on CK challenges.
+        </p>
+      </div>
+      <div className="labs-marquee relative mt-12 overflow-hidden">
+        <ul className="labs-track flex w-max gap-4" style={{ ["--n" as string]: payouts.length }}>
+          {loop.map((p, i) => (
+            <PayoutCard key={`${p.id}-${i}`} p={p} />
+          ))}
+        </ul>
+        <span className="sr-only">
+          {payouts.map((p) => `${p.name}: ${p.currency} ${p.amount.toFixed(2)}`).join(". ")}
+        </span>
+      </div>
+      <div className="mt-8 text-center">
+        <Link
+          href="/payouts"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#CDBBFF] hover:text-white"
+        >
+          See every payout certificate <ArrowRight size={15} aria-hidden />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
   return (
     <div className="labs relative isolate overflow-hidden bg-[#04060F] text-white">
       <style>{LABS_CSS}</style>
@@ -368,6 +439,8 @@ export function LabsPage() {
         </div>
       </section>
 
+      <PayoutsMarquee payouts={payouts} />
+
       {/* ── Final CTA ── */}
       <section className="relative px-4 pt-10 pb-24 sm:px-6">
         <div className="labs-final relative mx-auto max-w-4xl overflow-hidden rounded-[32px] border border-[#A98BFF]/25 px-6 py-14 text-center sm:px-14">
@@ -383,7 +456,9 @@ export function LabsPage() {
         <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-white/35">
           CK Labs experiments are evaluations on simulated accounts and do not involve trading real money. Each drop has
           its own rules, published before it opens, and may be limited in number or time. Experiments may be changed,
-          paused or retired, and a drop is not guaranteed to return. Nothing on this page is investment advice.
+          paused or retired, and a drop is not guaranteed to return. Payouts shown are performance rewards paid on standard
+          CK challenges, not Labs drops, and past rewards do not guarantee future results. Nothing on this page is
+          investment advice.
         </p>
       </section>
     </div>
@@ -422,5 +497,10 @@ const LABS_CSS = `
 @keyframes labs-shimmer{to{background-position:-200% 0}}
 @keyframes labs-blink{50%{opacity:.3}}
 @keyframes labs-rise{from{opacity:0;transform:translateY(18px)}}
+.labs-marquee{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.labs-track{animation:labs-marquee calc(var(--n) * 3.2s) linear infinite}
+.labs-marquee:hover .labs-track{animation-play-state:paused}
+@keyframes labs-marquee{to{transform:translateX(calc(-50% - .5rem))}}
+@media (prefers-reduced-motion:reduce){.labs-marquee{overflow-x:auto}}
 @media (prefers-reduced-motion:reduce){.labs *{animation:none!important;transition:none!important}}
 `;
