@@ -73,7 +73,8 @@
     "symbolSpecsDesc": "سبريد مباشر وأحجام العقود وشروط التداول",
     "economicCalendar": "المفكرة الاقتصادية",
     "economicCalendarDesc": "إصدارات تحرّك السوق بتوقيتك",
-    "winRewards": "اربح الجوائز"
+    "winRewards": "اربح الجوائز",
+    "labs": "مختبرات CK"
   },
   "hero": {
     "features": [

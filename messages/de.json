@@ -73,7 +73,8 @@
     "symbolSpecsDesc": "Live-Spreads, Kontraktgrößen & Handelsbedingungen",
     "economicCalendar": "Wirtschaftskalender",
     "economicCalendarDesc": "Marktbewegende Termine in Ihrer Zeitzone",
-    "winRewards": "Preise gewinnen"
+    "winRewards": "Preise gewinnen",
+    "labs": "CK Labs"
   },
   "hero": {
     "features": [

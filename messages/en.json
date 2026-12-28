@@ -72,7 +72,8 @@
     "symbolSpecsDesc": "Live spreads, contract sizes & trading conditions",
     "economicCalendar": "Economic Calendar",
     "economicCalendarDesc": "Live market-moving releases in your timezone",
-    "winRewards": "Win Rewards"
+    "winRewards": "Win Rewards",
+    "labs": "CK Labs"
   },
   "hero": {
     "features": [

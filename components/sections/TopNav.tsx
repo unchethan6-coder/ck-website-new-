@@ -25,6 +25,7 @@ import {
   CandlestickChart,
   CalendarClock,
   Gift,
+  FlaskConical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -726,14 +727,33 @@ export function TopNav() {
                 {t("faq" as any)}
               </Link>
 
-              {/* 6. CHRISTMAS GIVEAWAY: the spin wheel, while it runs */}
+              {/* 6. CK LABS */}
+              <Link
+                href="/labs"
+                data-od-id="desktop-nav-labs"
+                onClick={() => {
+                  setActiveMegaMenu(null);
+                  setOpen(false);
+                }}
+                className={cn(
+                  "inline-flex items-center gap-1.5 whitespace-nowrap px-2 xl:px-3 py-1.5 rounded-lg text-[12px] xl:text-[13px] font-semibold transition-colors",
+                  /\/labs$/.test(pathname)
+                    ? "bg-primary/10 text-[#A98BFF] font-bold"
+                    : "text-white/75 hover:text-[#A98BFF] hover:bg-white/[0.04]"
+                )}
+              >
+                <FlaskConical size={13} aria-hidden className="hidden 2xl:inline text-[#A98BFF]" />
+                {t("labs" as any)}
+              </Link>
+
+              {/* 7. CHRISTMAS GIVEAWAY: the spin wheel, while it runs */}
               {giveaway && (
                 <a
                   href={spinHref}
                   data-od-id="desktop-nav-spinwheel"
-                  className="ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5C451]/50 bg-gradient-to-r from-[#D7263D]/25 to-[#F5C451]/15 px-3 py-1.5 text-[12px] xl:text-[13px] font-bold text-[#FFE3A3] shadow-[0_0_14px_rgba(245,196,81,0.25)] transition-colors hover:border-[#F5C451] hover:text-white"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5C451]/50 bg-gradient-to-r from-[#D7263D]/25 to-[#F5C451]/15 px-2.5 2xl:px-3 py-1.5 text-[12px] xl:text-[13px] font-bold text-[#FFE3A3] shadow-[0_0_14px_rgba(245,196,81,0.25)] transition-colors hover:border-[#F5C451] hover:text-white"
                 >
-                  <Gift size={14} aria-hidden className="text-[#F5C451]" />
+                  <Gift size={14} aria-hidden className="hidden 2xl:inline text-[#F5C451]" />
                   {t("winRewards" as any)}
                 </a>
               )}
@@ -1007,6 +1027,20 @@ export function TopNav() {
                   className="flex items-center justify-between min-h-11 px-3 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-foreground/[0.05] rounded-lg transition-colors"
                 >
                   <span>{t("faq" as any)}</span>
+                  <ArrowRight size={14} className="opacity-40" />
+                </Link>
+
+                {/* Direct Link: CK Labs */}
+                <Link
+                  href="/labs"
+                  data-od-id="mobile-nav-labs"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between min-h-11 px-3 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-foreground/[0.05] rounded-lg transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <FlaskConical size={15} aria-hidden className="text-[#A98BFF]" />
+                    {t("labs" as any)}
+                  </span>
                   <ArrowRight size={14} className="opacity-40" />
                 </Link>
 

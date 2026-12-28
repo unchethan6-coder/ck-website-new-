@@ -73,7 +73,8 @@
     "symbolSpecsDesc": "Spreads en direct, tailles de contrat et conditions",
     "economicCalendar": "Calendrier Économique",
     "economicCalendarDesc": "Publications qui bougent le marché, à votre heure",
-    "winRewards": "Gagnez des cadeaux"
+    "winRewards": "Gagnez des cadeaux",
+    "labs": "CK Labs"
   },
   "hero": {
     "features": [
