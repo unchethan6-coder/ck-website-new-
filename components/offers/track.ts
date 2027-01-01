@@ -15,7 +15,9 @@ export type OfferEvent =
   | "offer_coupon_copy"
   | "offer_cta_click"
   | "offer_share"
-  | "offer_dismiss";
+  | "offer_dismiss"
+  | "hero_cta_view"
+  | "hero_cta_click";
 
 interface DataLayerWindow {
   dataLayer?: Record<string, unknown>[];
