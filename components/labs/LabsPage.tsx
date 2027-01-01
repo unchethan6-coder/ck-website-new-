@@ -11,7 +11,7 @@ import { CountryFlag } from "@/components/shared/CountryFlag";
  * CK Labs: a waitlist page for the experimental challenge programme, before
  * the first drop. Experiments are shown locked, with no rules or prices.
  *
- * Colour rule: blue (--l-blue) is only for things people can click: buttons,
+ * Colour rule: brand purple (--l-accent) is only for things people can click: buttons,
  * links, FAQ toggles and focus rings. Everything else is black, white or grey,
  * so the eye goes headline, one line, button. Flags and form errors are exempt.
  *
@@ -490,7 +490,7 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
 }
 
 const LABS_CSS = `
-.labs{--l-blue:#0938FB;--l-ink:#1A1C1E;--l-muted:#5A5E62;--l-tile:#F3F3F3;--l-dark:#2D3232;color-scheme:light;color:var(--l-ink);font-family:"Helvetica Neue",var(--font-inter),Arial,sans-serif;background:linear-gradient(rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(90deg,rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(180deg,#FCFEFB 0,#FCFEFB 480px,#E6E9E6 1500px,#FCFEFB 2300px,#FCFEFB 70%,#E2E5E2 100%)}
+.labs{--l-accent:#703AD7;--l-ink:#1A1C1E;--l-muted:#5A5E62;--l-tile:#F3F3F3;--l-dark:#2D3232;color-scheme:light;color:var(--l-ink);font-family:"Helvetica Neue",var(--font-inter),Arial,sans-serif;background:linear-gradient(rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(90deg,rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(180deg,#FCFEFB 0,#FCFEFB 480px,#E6E9E6 1500px,#FCFEFB 2300px,#FCFEFB 70%,#E2E5E2 100%)}
 .labs :is(h1,h2,h3,.l-lead){text-wrap:balance}
 .labs :is(h1,h2,h3){font-family:inherit;font-weight:400;letter-spacing:-.025em}
 .labs em{font-family:var(--font-labs-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:1.1em}
@@ -517,19 +517,19 @@ const LABS_CSS = `
 .l-app-sm{width:84px;height:84px}
 .l-app-sm svg{width:40px;height:40px}
 .l-field{background:#FDFEFD;border-radius:30px;box-shadow:0 0 0 1px rgba(26,28,30,.14),0 16px 36px -14px rgba(26,28,30,.25);transition:box-shadow .2s}
-.l-field:focus-within{box-shadow:0 0 0 2px var(--l-blue),0 16px 36px -14px rgba(26,28,30,.25)}
+.l-field:focus-within{box-shadow:0 0 0 2px var(--l-accent),0 16px 36px -14px rgba(26,28,30,.25)}
 .labs input{color:var(--l-ink)}
 .labs input::placeholder{color:#686C70;opacity:1}
-.l-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;flex-shrink:0;border-radius:24px;background:var(--l-blue);color:#fff;font-size:17px;letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .1s}
-.l-btn:hover{background:#062BCB}
+.l-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;flex-shrink:0;border-radius:24px;background:var(--l-accent);color:#fff;font-size:17px;letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .1s}
+.l-btn:hover{background:#5733A0}
 .l-btn:active{transform:scale(.98)}
 .l-btn:disabled{opacity:.8}
-.l-link{display:inline-flex;align-items:center;gap:6px;border-radius:4px;color:var(--l-blue);font-size:17px;text-underline-offset:4px}
+.l-link{display:inline-flex;align-items:center;gap:6px;border-radius:4px;color:var(--l-accent);font-size:17px;text-underline-offset:4px}
 .l-link:hover{text-decoration:underline}
-.l-plus{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:1px solid var(--l-blue);border-radius:50%;color:var(--l-blue)}
+.l-plus{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:1px solid var(--l-accent);border-radius:50%;color:var(--l-accent)}
 .l-faq:not(:last-child){border-bottom:1px solid rgba(26,28,30,.1)}
 .l-error{color:#B3161F}
-.labs :is(a,button,summary,.l-marquee):focus-visible{outline:2px solid var(--l-blue);outline-offset:4px}
+.labs :is(a,button,summary,.l-marquee):focus-visible{outline:2px solid var(--l-accent);outline-offset:4px}
 .l-eye{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#1A1C1E 0 4px,#FDFEFD 4.5px);border:2px solid var(--l-ink);box-shadow:0 4px 12px rgba(26,28,30,.25);opacity:0;transition:opacity .4s}
 .l-path{fill:none;stroke:var(--l-ink);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;opacity:0;transition:opacity .4s}
 .l-word{display:inline-block;animation:l-word .6s both cubic-bezier(.2,.7,.2,1)}
