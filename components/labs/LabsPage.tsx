@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { Instrument_Serif } from "next/font/google";
+import { useId, useState } from "react";
 import { useLocale } from "next-intl";
-import { ArrowRight, BadgeCheck, Check, FlaskConical, Gauge, Loader2, Lock, MessageSquarePlus, ScrollText, Trophy, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, ChevronDown, FlaskConical, Gauge, Loader2, Lock, MessageSquarePlus, ScrollText, Trophy, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CountryFlag } from "@/components/shared/CountryFlag";
 
@@ -11,15 +10,10 @@ import { CountryFlag } from "@/components/shared/CountryFlag";
  * CK Labs: a waitlist page for the experimental challenge programme, before
  * the first drop. Experiments are shown locked, with no rules or prices.
  *
- * Colour rule: brand purple (--l-accent) is only for things people can click: buttons,
- * links, FAQ toggles and focus rings. Everything else is black, white or grey,
- * so the eye goes headline, one line, button. Flags and form errors are exempt.
- *
- * Styles live in LABS_CSS under .l-* names rather than utilities such as
- * bg-white, because globals.css remaps those to the site's dark theme.
+ * Theme: matches the homepage (.home-purple-theme in globals.css): navy with a
+ * violet glow, heavy Jakarta headings, purple labels and icons, gold buttons.
+ * Keep the --l-* values below in step with the --home-* ones there.
  */
-
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-labs-serif", display: "swap" });
 
 type FormState = { status: "idle" | "sending" | "done" | "error"; message?: string; duplicate?: boolean };
 
@@ -55,7 +49,7 @@ function WaitlistForm({ source }: { source: string }) {
           <Check size={18} aria-hidden />
         </span>
         <div>
-          <p className="font-medium">{state.duplicate ? "You're already on the list." : "You're on the list."}</p>
+          <p className="font-bold">{state.duplicate ? "You're already on the list." : "You're on the list."}</p>
           <p className="l-muted text-sm">We'll email you before the first CK Labs drop opens.</p>
         </div>
       </div>
@@ -86,9 +80,12 @@ function WaitlistForm({ source }: { source: string }) {
         />
         {/* Honeypot: hidden from people, filled by bots. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-        <button type="submit" disabled={state.status === "sending"} data-eye="button" className="l-btn">
+        <button type="submit" disabled={state.status === "sending"} className="l-btn brand-gradient-btn group">
           {state.status === "sending" ? <Loader2 size={18} className="animate-spin" aria-hidden /> : null}
           {state.status === "sending" ? "Joining..." : "Join the waitlist"}
+          {state.status !== "sending" && (
+            <ArrowRight size={17} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
+          )}
         </button>
       </div>
       {state.status === "error" && (
@@ -154,87 +151,14 @@ export interface TopPayout {
   countryName: string | null;
 }
 
-/** Thin sans heading that ends in one slanted serif phrase. */
-function Heading({ id, text, accent }: { id: string; text: string; accent: string }) {
+/** Centred section heading with the homepage's purple label above it. */
+function Heading({ id, label, text }: { id: string; label: string; text: string }) {
   return (
-    <h2 id={id} className="l-h2 text-center">
-      {text} <em>{accent}</em>
-    </h2>
-  );
-}
-
-/** Headline words that blur into place one after another. */
-function Words({ text, from = 0 }: { text: string; from?: number }) {
-  return text.split(" ").map((w, i) => (
-    <span key={i}>
-      <span className="l-word" style={{ animationDelay: `${(from + i) * 110}ms` }}>
-        {w}
-      </span>{" "}
-    </span>
-  ));
-}
-
-/**
- * A small eye marker that travels once from headline to line to button along a
- * dotted path, then fades. Decorative: skipped on phones and reduced motion.
- */
-function EyePath({ root }: { root: React.RefObject<HTMLDivElement | null> }) {
-  const marker = useRef<HTMLSpanElement>(null);
-  const path = useRef<SVGPolylineElement>(null);
-
-  useEffect(() => {
-    const box = root.current;
-    const dot = marker.current;
-    const line = path.current;
-    if (!box || !dot || !line) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches) return;
-
-    let frame = 0;
-    const timer = window.setTimeout(() => {
-      const base = box.getBoundingClientRect();
-      const stops = ["headline", "line", "button"].flatMap((name) => {
-        const r = box.querySelector(`[data-eye="${name}"]`)?.getBoundingClientRect();
-        if (!r) return [];
-        // Stop beside text, and just below the button so its label stays clear.
-        return name === "button"
-          ? [{ x: r.left + r.width / 2 - base.left, y: r.bottom - base.top + 26 }]
-          : [{ x: r.left - base.left - 30, y: r.top + r.height / 2 - base.top }];
-      });
-      if (stops.length < 3) return;
-      const points = [{ x: stops[0].x - 90, y: stops[0].y - 80 }, ...stops];
-      const MOVE = 650;
-      const HOLD = 550;
-      const start = performance.now();
-      const tick = (now: number) => {
-        // A frame's timestamp can be slightly earlier than start.
-        const t = Math.max(now - start, 0);
-        const leg = Math.min(Math.floor(t / (MOVE + HOLD)), points.length - 2);
-        const k = Math.min((t - leg * (MOVE + HOLD)) / MOVE, 1);
-        const e = 1 - Math.pow(1 - k, 3);
-        const a = points[leg];
-        const b = points[leg + 1];
-        const x = a.x + (b.x - a.x) * e;
-        const y = a.y + (b.y - a.y) * e;
-        dot.style.transform = `translate(${x}px, ${y}px)`;
-        line.setAttribute("points", `${a.x},${a.y} ${x},${y}`);
-        const done = t > (MOVE + HOLD) * (points.length - 1) + 500;
-        dot.style.opacity = line.style.opacity = done ? "0" : "1";
-        if (!done) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, 1500);
-    return () => {
-      window.clearTimeout(timer);
-      cancelAnimationFrame(frame);
-    };
-  }, [root]);
-
-  return (
-    <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-      <svg className="absolute inset-0 size-full overflow-visible">
-        <polyline ref={path} className="l-path" />
-      </svg>
-      <span ref={marker} className="l-eye" />
+    <div className="text-center">
+      <p className="l-label mb-3">{label}</p>
+      <h2 id={id} className="l-h2">
+        {text}
+      </h2>
     </div>
   );
 }
@@ -245,15 +169,15 @@ function PayoutCard({ p }: { p: TopPayout }) {
     <li className="l-card w-[232px] shrink-0 p-2">
       <div className="l-tile px-4 py-4">
         <span className="l-tag">Paid</span>
-        <p className="mt-4 text-[28px] leading-none font-light tracking-tight tabular-nums">{money}</p>
+        <p className="mt-4 l-figure text-[25px] leading-none tabular-nums">{money}</p>
         <p className="l-muted mt-2.5 flex items-center gap-1.5 text-[13px]">
-          <BadgeCheck size={14} aria-hidden />
+          <BadgeCheck size={14} aria-hidden className="text-[#A98BFF]" />
           Payout certificate
         </p>
       </div>
       <div className="flex items-center gap-2.5 px-3 pt-3.5 pb-2">
         <CountryFlag code={p.countryCode} name={p.countryName} size={22} />
-        <span className="truncate text-[15px]">{p.name}</span>
+        <span className="truncate text-[15px] font-semibold">{p.name}</span>
       </div>
     </li>
   );
@@ -265,10 +189,10 @@ function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
   // Two copies side by side: the track slides one copy's width, then repeats seamlessly.
   const loop = [...payouts, ...payouts];
   return (
-    <section className="py-16 sm:py-24" aria-labelledby="labs-payouts">
+    <section className="l-sec py-16 sm:py-24" aria-labelledby="labs-payouts">
       <div className="px-4 text-center sm:px-6">
-        <Heading id="labs-payouts" text="Our biggest payouts" accent="so far" />
-        <p className="l-muted mx-auto mt-4 max-w-xl text-[17px]">
+        <Heading id="labs-payouts" label="Proof" text="Our biggest payouts so far" />
+        <p className="l-muted mx-auto mt-3 max-w-xl text-base">
           Labs is new. The team behind it isn't. These are the largest rewards paid to traders on CK challenges.
         </p>
       </div>
@@ -293,72 +217,72 @@ function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
 }
 
 export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
-  const hero = useRef<HTMLDivElement>(null);
   return (
     // The copy is English in every locale, so keep it left-to-right on /ar too.
-    <div dir="ltr" lang="en" className={`labs ${serif.variable} relative isolate overflow-hidden`}>
+    <div dir="ltr" lang="en" className="labs relative isolate overflow-hidden">
       <style>{LABS_CSS}</style>
 
-      {/* ── Hero: headline, one line, button ── */}
-      <section className="px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
-        <div ref={hero} className="relative mx-auto max-w-4xl text-center">
-          <div className="l-drop mx-auto w-fit">
-            <span className="l-app mx-auto">
-              <FlaskConical strokeWidth={1.5} aria-hidden />
-            </span>
-            <p className="l-caps mt-4">CK Labs · Coming soon</p>
-          </div>
-          <h1 className="l-h1 mt-8">
-            <span data-eye="headline" className="inline-block">
-              <Words text="The next challenge" />
-            </span>
+      {/* ── Hero ── */}
+      <section className="relative isolate overflow-hidden px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
+        {/* Same glow layers as the homepage hero */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="fx-aurora-a absolute inset-0" />
+          <div className="fx-aurora-b absolute inset-0" />
+          <div className="fx-aurora-core absolute inset-0" />
+          <div className="fx-aurora-dots absolute inset-0 opacity-40" />
+        </div>
+        <div className="l-rise mx-auto max-w-4xl text-center">
+          <span className="l-app mx-auto">
+            <FlaskConical strokeWidth={1.5} aria-hidden />
+          </span>
+          <p className="l-pill mt-8">
+            <span className="size-2 rounded-full bg-[#894CEF] shadow-[0_0_8px_#894CEF]" aria-hidden />
+            CK Labs · Coming soon
+          </p>
+          <h1 className="l-h1 mt-5">
+            The next challenge
             <br />
-            <em>
-              <Words text="is being built here." from={3} />
-            </em>
+            is being built here.
           </h1>
-          <p className="l-lead mx-auto mt-6 max-w-2xl">
-            <span data-eye="line" className="inline-block">
-              New challenge models, tested in limited drops.
-            </span>{" "}
-            <span className="inline-block">Be first to hear when one opens.</span>
+          <p className="l-muted mx-auto mt-5 max-w-2xl text-base text-balance leading-relaxed font-medium sm:text-lg">
+            New challenge models, tested in limited drops. Be first to hear when one opens.
           </p>
           <div className="mx-auto mt-9 max-w-xl">
             <WaitlistForm source="hero" />
           </div>
-          <EyePath root={hero} />
         </div>
       </section>
 
       {/* ── Locked experiments ── */}
       <section className="px-4 pb-16 sm:px-6 sm:pb-24" aria-labelledby="labs-exp">
         <div className="l-reveal mx-auto max-w-5xl">
-          <div className="l-card p-3 sm:p-4">
+          <div className="l-panel p-3 sm:p-4">
             <div className="flex items-center justify-between px-2 pt-1 pb-4 sm:px-3">
-              <span className="flex items-center gap-2.5 text-[17px]">
-                <span className="l-logo" aria-hidden />
+              <span className="flex items-center gap-2.5 text-[15px] font-bold">
+                <FlaskConical size={18} aria-hidden className="text-[#A98BFF]" />
                 CK Labs
               </span>
               <span className="l-muted text-sm">Coming soon</span>
             </div>
             <div className="l-tile grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_260px] md:items-stretch">
               <div className="self-center">
-                <h2 id="labs-exp" className="l-h2-left">
-                  Experiments <em>in progress</em>
+                <p className="l-label mb-3">In the lab</p>
+                <h2 id="labs-exp" className="l-h2">
+                  Experiments in progress
                 </h2>
-                <p className="l-muted mt-4 max-w-md text-[17px] leading-relaxed">
+                <p className="l-muted mt-4 max-w-md text-base leading-relaxed">
                   Three models are being tested now. Their rules stay locked until each one is ready to drop.
                 </p>
               </div>
               <div className="l-dark flex min-h-[180px] flex-col justify-between p-6">
-                <p className="text-2xl leading-tight font-light">
+                <p className="l-figure text-2xl leading-tight">
                   Rules unlock
                   <br />
                   at launch
                 </p>
                 <div className="space-y-2.5" aria-hidden>
-                  <span className="l-bar l-bar-dark w-4/5" />
-                  <span className="l-bar l-bar-dark w-3/5" />
+                  <span className="l-bar w-4/5" />
+                  <span className="l-bar w-3/5" />
                 </div>
               </div>
             </div>
@@ -371,8 +295,8 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
                     </span>
                     <span className="l-tag">{status}</span>
                   </div>
-                  <p className="l-caps mt-6">{id}</p>
-                  <h3 className="mt-1.5 text-xl">{kind}</h3>
+                  <p className="l-label mt-6">{id}</p>
+                  <h3 className="mt-1.5 text-xl font-extrabold">{kind}</h3>
                   <p className="l-muted mt-2 text-[15px] leading-relaxed">{teaser}</p>
                   {/* Blank spec lines: the rules stay hidden until the drop is announced. */}
                   <div className="mt-6 space-y-2.5" aria-hidden>
@@ -385,10 +309,10 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
               ))}
             </div>
           </div>
-          <div className="l-dark l-lift mt-3 px-6 py-5">
+          <div className="l-card mt-3 px-6 py-5">
             <div className="flex items-center justify-between">
-              <span className="l-caps l-caps-dark">Experiments in the lab</span>
-              <span className="text-4xl leading-none font-light">{EXPERIMENTS.length}</span>
+              <span className="text-sm font-semibold">Experiments in the lab</span>
+              <span className="l-figure text-3xl leading-none">{EXPERIMENTS.length}</span>
             </div>
             <div className="mt-4 flex gap-2" aria-hidden>
               {EXPERIMENTS.map((e) => (
@@ -400,12 +324,12 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       </section>
 
       {/* ── How it works ── */}
-      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-how">
+      <section className="l-sec px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-how">
         <div className="l-reveal mx-auto max-w-3xl">
-          <Heading id="labs-how" text="How CK Labs" accent="works" />
-          <div className="l-dark l-lift mt-12 px-6 py-2 sm:px-9 sm:py-4">
-            <p className="l-caps l-rule flex items-center gap-2.5 py-5" style={{ color: "#fff" }}>
-              <FlaskConical size={15} aria-hidden /> From drop to decision
+          <Heading id="labs-how" label="Process" text="How CK Labs works" />
+          <div className="l-card mt-12 px-6 py-2 sm:px-9 sm:py-4">
+            <p className="l-rule flex items-center gap-2.5 py-5 text-sm font-semibold">
+              <FlaskConical size={16} aria-hidden className="text-[#A98BFF]" /> From drop to decision
             </p>
             <ol>
               {STEPS.map((s) => (
@@ -414,8 +338,8 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
                     {s.n}
                   </span>
                   <div>
-                    <h3 className="l-caps l-caps-dark">{s.title}</h3>
-                    <p className="mt-2 text-xl leading-snug font-light sm:text-2xl">{s.text}</p>
+                    <h3 className="text-lg font-bold">{s.title}</h3>
+                    <p className="l-muted mt-1.5 text-[15px] leading-relaxed">{s.text}</p>
                   </div>
                 </li>
               ))}
@@ -425,16 +349,16 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       </section>
 
       {/* ── Why join ── */}
-      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-why">
+      <section className="l-sec px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-why">
         <div className="l-reveal mx-auto max-w-5xl">
-          <Heading id="labs-why" text="Why join" accent="the waitlist" />
+          <Heading id="labs-why" label="Benefits" text="Why join the waitlist" />
           <div className="l-card mt-12 grid gap-3 p-3 sm:gap-4 sm:p-4 md:grid-cols-3">
             {PERKS.map(({ icon: Icon, title, text }) => (
               <div key={title} className="l-tile p-6 sm:p-7">
                 <span className="l-icon">
                   <Icon size={18} strokeWidth={1.75} aria-hidden />
                 </span>
-                <h3 className="mt-6 text-xl">{title}</h3>
+                <h3 className="mt-6 text-xl font-extrabold">{title}</h3>
                 <p className="l-muted mt-2 text-[15px] leading-relaxed">{text}</p>
               </div>
             ))}
@@ -443,19 +367,17 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-faq">
+      <section className="l-sec px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-faq">
         <div className="l-reveal mx-auto max-w-3xl">
-          <Heading id="labs-faq" text="Good" accent="questions" />
-          <div className="l-card mt-12 px-6 sm:px-8">
+          <Heading id="labs-faq" label="FAQ" text="Good questions" />
+          <div className="mt-12 space-y-3">
             {FAQ.map((f) => (
-              <details key={f.q} className="l-faq group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="l-card l-faq group px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-bold [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="l-plus transition-transform group-open:rotate-45" aria-hidden>
-                    +
-                  </span>
+                  <ChevronDown size={17} aria-hidden className="l-muted shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="l-muted pb-6 text-[15px] leading-relaxed">{f.a}</p>
+                <p className="l-muted pb-5 text-sm leading-relaxed">{f.a}</p>
               </details>
             ))}
           </div>
@@ -465,13 +387,13 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       <PayoutsMarquee payouts={payouts} />
 
       {/* ── Final CTA ── */}
-      <section className="px-4 pt-16 pb-20 sm:px-6 sm:pt-24" aria-labelledby="labs-join">
-        <div className="l-reveal l-card mx-auto max-w-2xl px-5 py-12 text-center sm:px-14 sm:py-16">
+      <section className="l-sec px-4 pt-16 pb-20 sm:px-6 sm:pt-24" aria-labelledby="labs-join">
+        <div className="l-reveal l-panel mx-auto max-w-2xl px-5 py-12 text-center sm:px-14 sm:py-16">
           <span className="l-app l-app-sm mx-auto">
             <FlaskConical strokeWidth={1.5} aria-hidden />
           </span>
           <div className="mt-8">
-            <Heading id="labs-join" text="Get early access to" accent={"CK\u00a0Labs"} />
+            <Heading id="labs-join" label="Be first" text={"Get early access to CK\u00a0Labs"} />
           </div>
           <div className="mt-9">
             <WaitlistForm source="footer" />
@@ -490,53 +412,44 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
 }
 
 const LABS_CSS = `
-.labs{--l-accent:#703AD7;--l-ink:#1A1C1E;--l-muted:#5A5E62;--l-tile:#F3F3F3;--l-dark:#2D3232;color-scheme:light;color:var(--l-ink);font-family:"Helvetica Neue",var(--font-inter),Arial,sans-serif;background:linear-gradient(rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(90deg,rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(180deg,#FCFEFB 0,#FCFEFB 480px,#E6E9E6 1500px,#FCFEFB 2300px,#FCFEFB 70%,#E2E5E2 100%)}
-.labs :is(h1,h2,h3,.l-lead){text-wrap:balance}
-.labs :is(h1,h2,h3){font-family:inherit;font-weight:400;letter-spacing:-.025em}
-.labs em{font-family:var(--font-labs-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:1.1em}
-.labs .l-h1{font-weight:300;font-size:clamp(42px,7.4vw,84px);line-height:1;letter-spacing:-.045em}
-.labs :is(.l-h2,.l-h2-left){font-weight:300;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.04em}
-.l-lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;letter-spacing:-.015em}
+.labs{--l-bg:#030A1C;--l-section:#070B1D;--l-surface:#0B1328;--l-raised:#121D37;--l-text:#F8FAFC;--l-muted:#AEB8CB;--l-border:#26324A;background:var(--l-bg);color:var(--l-text)}
+.labs :is(h1,h2,h3,.l-figure){font-family:var(--font-jakarta),var(--font-inter),sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.l-h1{font-weight:900;font-size:clamp(31px,5.2vw,60px);line-height:1.08;text-transform:uppercase}
+.l-h2{font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1.1}
+.l-figure{font-weight:800}
 .l-muted{color:var(--l-muted)}
-.labs .l-caps{font-size:12px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--l-muted)}
-.labs .l-caps-dark{color:#B9BFBF}
-.l-card{background:#FDFEFD;border-radius:16px;box-shadow:0 0 0 1px rgba(26,28,30,.06),0 22px 50px -14px rgba(26,28,30,.2)}
-.l-tile{background:var(--l-tile);border-radius:14px}
-.l-dark{background:var(--l-dark);color:#FDFEFD;border-radius:12px}
-.l-lift{box-shadow:0 22px 50px -14px rgba(26,28,30,.38)}
-.l-rule:not(:last-child){border-bottom:1px solid rgba(255,255,255,.1)}
-.l-num{font-size:24px;font-weight:300;line-height:1;color:#8E9696}
-.l-tag{display:inline-block;padding:5px 9px;border-radius:4px;background:#FDFEFD;box-shadow:0 2px 8px rgba(26,28,30,.16);font-size:11px;line-height:1.2;letter-spacing:.05em;text-transform:uppercase;color:var(--l-ink)}
-.l-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#65686C;color:#fff}
-.l-logo{width:26px;height:26px;border-radius:7px;background:var(--l-ink)}
-.l-bar{display:block;height:6px;border-radius:3px;background:#D2D3D4}
-.l-bar-dark{background:rgba(255,255,255,.35)}
-.l-seg{flex:1;height:10px;border-radius:5px;background:#DFE3E3}
-.l-app{display:grid;place-items:center;width:128px;height:128px;border-radius:30%;background:linear-gradient(180deg,#31373B,#121517);color:#fff;box-shadow:0 24px 48px -12px rgba(26,28,30,.45),inset 0 1px 0 rgba(255,255,255,.14)}
-.l-app svg{width:60px;height:60px}
-.l-app-sm{width:84px;height:84px}
-.l-app-sm svg{width:40px;height:40px}
-.l-field{background:#FDFEFD;border-radius:30px;box-shadow:0 0 0 1px rgba(26,28,30,.14),0 16px 36px -14px rgba(26,28,30,.25);transition:box-shadow .2s}
-.l-field:focus-within{box-shadow:0 0 0 2px var(--l-accent),0 16px 36px -14px rgba(26,28,30,.25)}
-.labs input{color:var(--l-ink)}
-.labs input::placeholder{color:#686C70;opacity:1}
-.l-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;flex-shrink:0;border-radius:24px;background:var(--l-accent);color:#fff;font-size:17px;letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .1s}
-.l-btn:hover{background:#5733A0}
-.l-btn:active{transform:scale(.98)}
+.l-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A98BFF}
+.l-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.04);font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#999BA3}
+.l-sec{border-top:1px solid rgba(139,92,246,.16);background:radial-gradient(circle at 82% 10%,rgba(124,58,237,.14),transparent 34%),linear-gradient(180deg,var(--l-section),var(--l-bg))}
+.l-panel{border:1px solid rgba(139,92,246,.28);border-radius:24px;background:radial-gradient(circle at 24% 42%,rgba(124,58,237,.16),transparent 38%),linear-gradient(145deg,var(--l-raised),var(--l-surface) 52%,#070B1D);box-shadow:0 30px 80px -38px rgba(124,58,237,.6)}
+.l-card{border:1px solid var(--l-border);border-radius:16px;background:var(--l-surface)}
+.l-tile{border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(180deg,#16171D,#0D0E12)}
+.l-dark{border:1px solid rgba(139,92,246,.4);border-radius:16px;background:rgba(124,58,237,.2)}
+.l-rule:not(:last-child){border-bottom:1px solid rgba(255,255,255,.08)}
+.l-num{padding-top:5px;font-family:var(--font-mono),ui-monospace,monospace;font-size:14px;font-weight:700;line-height:1.3;color:#A98BFF}
+.l-tag{display:inline-block;padding:4px 10px;border:1px solid rgba(137,76,239,.35);border-radius:999px;background:rgba(137,76,239,.14);font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#CDBBFF}
+.l-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(137,76,239,.16);color:#A98BFF}
+.l-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.l-seg{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#703AD7,#894CEF)}
+.l-app{display:grid;place-items:center;width:112px;height:112px;border-radius:28px;background:linear-gradient(135deg,#894CEF,#703AD7 55%,#3B1C7A);color:#fff;box-shadow:0 0 70px rgba(139,76,239,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.l-app svg{width:54px;height:54px}
+.l-app-sm{width:76px;height:76px;border-radius:20px}
+.l-app-sm svg{width:36px;height:36px}
+.l-field{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(8,14,36,.85);transition:border-color .2s,box-shadow .2s}
+.l-field:focus-within{border-color:#894CEF;box-shadow:0 0 0 3px rgba(137,76,239,.25)}
+.labs input{color:var(--l-text)}
+.labs input::placeholder{color:#8B93A7;opacity:1}
+.l-btn{gap:8px;height:48px;padding:0 24px;flex-shrink:0;border-radius:12px;font-size:15px}
 .l-btn:disabled{opacity:.8}
-.l-link{display:inline-flex;align-items:center;gap:6px;border-radius:4px;color:var(--l-accent);font-size:17px;text-underline-offset:4px}
-.l-link:hover{text-decoration:underline}
-.l-plus{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:1px solid var(--l-accent);border-radius:50%;color:var(--l-accent)}
-.l-faq:not(:last-child){border-bottom:1px solid rgba(26,28,30,.1)}
-.l-error{color:#B3161F}
-.labs :is(a,button,summary,.l-marquee):focus-visible{outline:2px solid var(--l-accent);outline-offset:4px}
-.l-eye{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#1A1C1E 0 4px,#FDFEFD 4.5px);border:2px solid var(--l-ink);box-shadow:0 4px 12px rgba(26,28,30,.25);opacity:0;transition:opacity .4s}
-.l-path{fill:none;stroke:var(--l-ink);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;opacity:0;transition:opacity .4s}
-.l-word{display:inline-block;animation:l-word .6s both cubic-bezier(.2,.7,.2,1)}
-.l-drop{animation:l-drop .9s both cubic-bezier(.2,.8,.2,1)}
-.l-pop{animation:l-word .45s both}
-@keyframes l-word{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
-@keyframes l-drop{from{opacity:0;transform:translateY(18px) rotate(8deg) scale(.8)}}
+.l-link{display:inline-flex;align-items:center;gap:6px;border-radius:4px;font-size:15px;font-weight:700;text-underline-offset:4px}
+.l-link:hover{color:#A98BFF;text-decoration:underline}
+.l-faq{transition:border-color .2s}
+.l-faq:hover{border-color:rgba(137,76,239,.45)}
+.l-error{color:#FCA5A5}
+.labs :is(a,button,summary,.l-marquee):focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+.l-rise{animation:l-rise .7s both cubic-bezier(.22,1,.36,1)}
+.l-pop{animation:l-rise .45s both}
+@keyframes l-rise{from{opacity:0;transform:translateY(16px)}}
 @supports (animation-timeline:view()){.l-reveal{animation:l-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 220px}}
 @keyframes l-reveal{from{opacity:.2;transform:translateY(36px)}}
 .l-marquee{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
