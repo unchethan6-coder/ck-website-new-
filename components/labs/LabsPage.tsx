@@ -1,19 +1,29 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Instrument_Serif } from "next/font/google";
 import { useLocale } from "next-intl";
-import { ArrowRight, BadgeCheck, Check, FlaskConical, Loader2, Lock, Mail, MessageSquarePlus, ScrollText, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, FlaskConical, Gauge, Loader2, Lock, MessageSquarePlus, ScrollText, Trophy, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CountryFlag } from "@/components/shared/CountryFlag";
 
 /**
  * CK Labs: a waitlist page for the experimental challenge programme, before
  * the first drop. Experiments are shown locked, with no rules or prices.
+ *
+ * Colour rule: blue (--l-blue) is only for things people can click: buttons,
+ * links, FAQ toggles and focus rings. Everything else is black, white or grey,
+ * so the eye goes headline, one line, button. Flags and form errors are exempt.
+ *
+ * Styles live in LABS_CSS under .l-* names rather than utilities such as
+ * bg-white, because globals.css remaps those to the site's dark theme.
  */
+
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-labs-serif", display: "swap" });
 
 type FormState = { status: "idle" | "sending" | "done" | "error"; message?: string; duplicate?: boolean };
 
-function WaitlistForm({ source, compact = false }: { source: string; compact?: boolean }) {
+function WaitlistForm({ source }: { source: string }) {
   const locale = useLocale();
   const id = useId();
   const [email, setEmail] = useState("");
@@ -40,16 +50,13 @@ function WaitlistForm({ source, compact = false }: { source: string; compact?: b
 
   if (state.status === "done") {
     return (
-      <div
-        role="status"
-        className="labs-pop flex items-center gap-3 rounded-2xl border border-[#3DF5B0]/40 bg-[#3DF5B0]/[0.07] px-5 py-4 text-left"
-      >
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#3DF5B0]/15 text-[#3DF5B0]">
+      <div role="status" className="l-card l-pop flex items-center gap-4 px-5 py-4 text-left">
+        <span className="l-icon shrink-0">
           <Check size={18} aria-hidden />
         </span>
         <div>
-          <p className="font-semibold text-white">{state.duplicate ? "You're already on the list." : "You're on the list."}</p>
-          <p className="text-sm text-white/60">We'll email you before the first CK Labs drop opens.</p>
+          <p className="font-medium">{state.duplicate ? "You're already on the list." : "You're on the list."}</p>
+          <p className="l-muted text-sm">We'll email you before the first CK Labs drop opens.</p>
         </div>
       </div>
     );
@@ -57,51 +64,39 @@ function WaitlistForm({ source, compact = false }: { source: string; compact?: b
 
   return (
     <form onSubmit={submit} noValidate className="w-full">
-      <div
-        className={`labs-input group flex flex-col gap-2 rounded-2xl border border-white/12 bg-[#0B0F24]/80 p-2 backdrop-blur sm:flex-row sm:items-center ${
-          compact ? "" : "sm:p-2.5"
-        }`}
-      >
+      <div className="l-field flex flex-col gap-2 p-2 sm:flex-row sm:items-center">
         <label htmlFor={`${id}-email`} className="sr-only">
           Email address
         </label>
-        <div className="flex flex-1 items-center gap-3 px-3">
-          <Mail size={18} aria-hidden className="shrink-0 text-[#A98BFF]" />
-          <input
-            id={`${id}-email`}
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (state.status === "error") setState({ status: "idle" });
-            }}
-            placeholder="Enter your email address"
-            aria-invalid={state.status === "error"}
-            aria-describedby={state.status === "error" ? `${id}-err` : undefined}
-            className="h-12 w-full bg-transparent text-[15px] text-white placeholder:text-white/35 focus:outline-none"
-          />
-        </div>
+        <input
+          id={`${id}-email`}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (state.status === "error") setState({ status: "idle" });
+          }}
+          placeholder="Enter your email address"
+          aria-invalid={state.status === "error"}
+          aria-describedby={state.status === "error" ? `${id}-err` : undefined}
+          className="h-12 w-full min-w-0 bg-transparent px-5 text-base focus:outline-none"
+        />
         {/* Honeypot: hidden from people, filled by bots. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-        <button
-          type="submit"
-          disabled={state.status === "sending"}
-          className="labs-cta relative inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl px-6 text-[15px] font-bold text-[#0A0620] transition-transform active:scale-[0.98] disabled:opacity-80"
-        >
+        <button type="submit" disabled={state.status === "sending"} data-eye="button" className="l-btn">
           {state.status === "sending" ? <Loader2 size={18} className="animate-spin" aria-hidden /> : null}
           {state.status === "sending" ? "Joining..." : "Join the waitlist"}
-          {state.status !== "sending" && <ArrowRight size={17} aria-hidden />}
         </button>
       </div>
       {state.status === "error" && (
-        <p id={`${id}-err`} role="alert" className="mt-2 pl-2 text-left text-sm text-[#FF8A9B]">
+        <p id={`${id}-err`} role="alert" className="l-error mt-3 text-center text-sm">
           {state.message}
         </p>
       )}
-      <p className="mt-3 pl-2 text-left text-xs text-white/40">
+      <p className="l-muted mt-4 text-center text-[13px]">
         Free to join. Only CK Labs news, and you can unsubscribe at any time.
       </p>
     </form>
@@ -109,72 +104,10 @@ function WaitlistForm({ source, compact = false }: { source: string; compact?: b
 }
 
 const EXPERIMENTS = [
-  {
-    id: "LAB-001",
-    kind: "Evaluation experiment",
-    status: "In testing",
-    tone: "#A98BFF",
-    teaser: "A challenge built around the rule traders ask us about most.",
-  },
-  {
-    id: "LAB-002",
-    kind: "Reward experiment",
-    status: "Locked",
-    tone: "#F5C451",
-    teaser: "A different rhythm for performance rewards on simulated accounts.",
-  },
-  {
-    id: "LAB-003",
-    kind: "Classified",
-    status: "Classified",
-    tone: "#3DF5B0",
-    teaser: "Not announced yet. Waitlist members hear about it first.",
-  },
+  { id: "LAB-001", icon: Gauge, kind: "Evaluation experiment", status: "In testing", teaser: "A challenge built around the rule traders ask us about most." },
+  { id: "LAB-002", icon: Trophy, kind: "Reward experiment", status: "Locked", teaser: "A different rhythm for performance rewards on simulated accounts." },
+  { id: "LAB-003", icon: Lock, kind: "Classified", status: "Classified", teaser: "Not announced yet. Waitlist members hear about it first." },
 ];
-
-function ExperimentCard({ e, i }: { e: (typeof EXPERIMENTS)[number]; i: number }) {
-  return (
-    <article
-      className="labs-card group relative flex min-h-[340px] snap-center flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-6 backdrop-blur"
-      style={{ ["--tone" as string]: e.tone, animationDelay: `${i * 120}ms` }}
-    >
-      <div className="labs-card-glow pointer-events-none absolute -top-24 right-[-30%] size-64 rounded-full opacity-40 blur-3xl" />
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-xs tracking-[0.25em] text-white/55">{e.id}</span>
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase"
-          style={{ borderColor: `${e.tone}55`, color: e.tone, background: `${e.tone}12` }}
-        >
-          <span className="labs-blink size-1.5 rounded-full" style={{ background: e.tone }} />
-          {e.status}
-        </span>
-      </div>
-
-      <h3 className="mt-6 text-xl font-bold text-white">{e.kind}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-white/60">{e.teaser}</p>
-
-      {/* Redacted spec lines: the rules stay hidden until the drop is announced. */}
-      <div className="relative mt-6 flex-1 space-y-3" aria-hidden>
-        {[78, 56, 68, 44].map((w, j) => (
-          <div key={j} className="flex items-center justify-between gap-4">
-            <span className="h-2.5 rounded-full bg-white/10" style={{ width: `${28 + j * 6}%` }} />
-            <span className="labs-redact h-2.5 rounded-full" style={{ width: `${w - 30}%` }} />
-          </div>
-        ))}
-        <div className="absolute inset-0 grid place-items-center">
-          <span className="labs-lock grid size-14 place-items-center rounded-2xl border border-white/15 bg-[#0A0D20]/85 shadow-[0_0_40px_-6px_var(--tone)]">
-            <Lock size={22} style={{ color: e.tone }} />
-          </span>
-        </div>
-      </div>
-      <p className="sr-only">Rules and pricing are locked until this experiment is announced.</p>
-
-      <p className="mt-6 border-t border-white/[0.08] pt-4 font-mono text-[11px] tracking-[0.18em] text-white/40 uppercase">
-        Rules unlock at launch
-      </p>
-    </article>
-  );
-}
 
 const STEPS = [
   { n: "01", title: "Drop", text: "A new challenge model opens to a limited group, with its full rules published before it opens." },
@@ -221,23 +154,105 @@ export interface TopPayout {
   countryName: string | null;
 }
 
+/** Thin sans heading that ends in one slanted serif phrase. */
+function Heading({ id, text, accent }: { id: string; text: string; accent: string }) {
+  return (
+    <h2 id={id} className="l-h2 text-center">
+      {text} <em>{accent}</em>
+    </h2>
+  );
+}
+
+/** Headline words that blur into place one after another. */
+function Words({ text, from = 0 }: { text: string; from?: number }) {
+  return text.split(" ").map((w, i) => (
+    <span key={i}>
+      <span className="l-word" style={{ animationDelay: `${(from + i) * 110}ms` }}>
+        {w}
+      </span>{" "}
+    </span>
+  ));
+}
+
+/**
+ * A small eye marker that travels once from headline to line to button along a
+ * dotted path, then fades. Decorative: skipped on phones and reduced motion.
+ */
+function EyePath({ root }: { root: React.RefObject<HTMLDivElement | null> }) {
+  const marker = useRef<HTMLSpanElement>(null);
+  const path = useRef<SVGPolylineElement>(null);
+
+  useEffect(() => {
+    const box = root.current;
+    const dot = marker.current;
+    const line = path.current;
+    if (!box || !dot || !line) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches) return;
+
+    let frame = 0;
+    const timer = window.setTimeout(() => {
+      const base = box.getBoundingClientRect();
+      const stops = ["headline", "line", "button"].flatMap((name) => {
+        const r = box.querySelector(`[data-eye="${name}"]`)?.getBoundingClientRect();
+        if (!r) return [];
+        // Stop beside text, and just below the button so its label stays clear.
+        return name === "button"
+          ? [{ x: r.left + r.width / 2 - base.left, y: r.bottom - base.top + 26 }]
+          : [{ x: r.left - base.left - 30, y: r.top + r.height / 2 - base.top }];
+      });
+      if (stops.length < 3) return;
+      const points = [{ x: stops[0].x - 90, y: stops[0].y - 80 }, ...stops];
+      const MOVE = 650;
+      const HOLD = 550;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = now - start;
+        const leg = Math.min(Math.floor(t / (MOVE + HOLD)), points.length - 2);
+        const k = Math.min((t - leg * (MOVE + HOLD)) / MOVE, 1);
+        const e = 1 - Math.pow(1 - k, 3);
+        const a = points[leg];
+        const b = points[leg + 1];
+        const x = a.x + (b.x - a.x) * e;
+        const y = a.y + (b.y - a.y) * e;
+        dot.style.transform = `translate(${x}px, ${y}px)`;
+        line.setAttribute("points", `${a.x},${a.y} ${x},${y}`);
+        const done = t > (MOVE + HOLD) * (points.length - 1) + 500;
+        dot.style.opacity = line.style.opacity = done ? "0" : "1";
+        if (!done) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, 1500);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [root]);
+
+  return (
+    <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
+      <svg className="absolute inset-0 size-full overflow-visible">
+        <polyline ref={path} className="l-path" />
+      </svg>
+      <span ref={marker} className="l-eye" />
+    </div>
+  );
+}
+
 function PayoutCard({ p }: { p: TopPayout }) {
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", minimumFractionDigits: 2 }).format(p.amount);
   return (
-    <li className="w-[220px] shrink-0 rounded-[22px] border border-white/[0.07] bg-[#15161C] p-2 sm:w-[236px]">
-      <div className="rounded-2xl border border-white/[0.06] bg-[#1B1C23] px-4 py-3.5">
-        <span className="inline-block rounded-md bg-gradient-to-r from-[#1E9E5A] to-[#3B4BDB] px-2 py-0.5 text-[11px] font-bold tracking-wide text-white">
-          PAID
-        </span>
-        <p className="mt-2.5 text-[22px] font-extrabold tabular-nums tracking-tight text-white">{money}</p>
-        <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-white/55">
-          <BadgeCheck size={13} aria-hidden className="text-[#3DF5B0]" />
+    <li className="l-card w-[232px] shrink-0 p-2">
+      <div className="l-tile px-4 py-4">
+        <span className="l-tag">Paid</span>
+        <p className="mt-4 text-[28px] leading-none font-light tracking-tight tabular-nums">{money}</p>
+        <p className="l-muted mt-2.5 flex items-center gap-1.5 text-[13px]">
+          <BadgeCheck size={14} aria-hidden />
           Payout certificate
         </p>
       </div>
       <div className="flex items-center gap-2.5 px-3 pt-3.5 pb-2">
         <CountryFlag code={p.countryCode} name={p.countryName} size={22} />
-        <span className="truncate text-[15px] font-semibold text-white">{p.name}</span>
+        <span className="truncate text-[15px]">{p.name}</span>
       </div>
     </li>
   );
@@ -249,18 +264,16 @@ function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
   // Two copies side by side: the track slides one copy's width, then repeats seamlessly.
   const loop = [...payouts, ...payouts];
   return (
-    <section className="relative py-20" aria-labelledby="labs-payouts">
-      <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-[#3DF5B0] uppercase">Proof, not promises</p>
-        <h2 id="labs-payouts" className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
-          Our biggest payouts so far
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/60">
+    <section className="py-16 sm:py-24" aria-labelledby="labs-payouts">
+      <div className="px-4 text-center sm:px-6">
+        <Heading id="labs-payouts" text="Our biggest payouts" accent="so far" />
+        <p className="l-muted mx-auto mt-4 max-w-xl text-[17px]">
           Labs is new. The team behind it isn't. These are the largest rewards paid to traders on CK challenges.
         </p>
       </div>
-      <div className="labs-marquee relative mt-12 overflow-hidden">
-        <ul className="labs-track flex w-max gap-4" style={{ ["--n" as string]: payouts.length }}>
+      {/* Focusable because it scrolls by hand when motion is reduced. */}
+      <div className="l-marquee mt-6 overflow-hidden" role="group" aria-label="Biggest payouts" tabIndex={0}>
+        <ul className="l-track flex w-max gap-4 py-8" style={{ ["--n" as string]: payouts.length }}>
           {loop.map((p, i) => (
             <PayoutCard key={`${p.id}-${i}`} p={p} />
           ))}
@@ -269,11 +282,8 @@ function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
           {payouts.map((p) => `${p.name}: ${p.currency} ${p.amount.toFixed(2)}`).join(". ")}
         </span>
       </div>
-      <div className="mt-8 text-center">
-        <Link
-          href="/payouts"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#CDBBFF] hover:text-white"
-        >
+      <div className="mt-2 text-center">
+        <Link href="/payouts" className="l-link">
           See every payout certificate <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
@@ -282,135 +292,149 @@ function PayoutsMarquee({ payouts }: { payouts: TopPayout[] }) {
 }
 
 export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
+  const hero = useRef<HTMLDivElement>(null);
   return (
-    <div className="labs relative isolate overflow-hidden bg-[#04060F] text-white">
+    // The copy is English in every locale, so keep it left-to-right on /ar too.
+    <div dir="ltr" lang="en" className={`labs ${serif.variable} relative isolate overflow-hidden`}>
       <style>{LABS_CSS}</style>
 
-      {/* ── Hero ── */}
-      <section className="relative px-4 pt-16 pb-24 sm:px-6 sm:pt-24 lg:pt-28">
-        <div className="labs-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
-        <div className="labs-aurora pointer-events-none absolute left-1/2 top-[-260px] -z-10 h-[620px] w-[1100px] -translate-x-1/2" aria-hidden />
-        <div className="labs-scan pointer-events-none absolute inset-x-0 top-0 -z-10 h-40" aria-hidden />
-
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="labs-rise text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#A98BFF]/30 bg-[#A98BFF]/[0.08] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.28em] text-[#CDBBFF] uppercase">
-              <FlaskConical size={14} aria-hidden />
-              CK Labs · Coming soon
+      {/* ── Hero: headline, one line, button ── */}
+      <section className="px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
+        <div ref={hero} className="relative mx-auto max-w-4xl text-center">
+          <div className="l-drop mx-auto w-fit">
+            <span className="l-app mx-auto">
+              <FlaskConical strokeWidth={1.5} aria-hidden />
             </span>
-            <h1 className="mt-6 font-display text-[42px] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-[68px]">
-              The next challenge
-              <br />
-              <span className="labs-gradient-text">is being built here.</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/65 lg:mx-0">
-              CK Labs is our testing ground for new challenge models. Limited drops, new rules, and a say in what we
-              build next. Join the waitlist to hear first when the first experiment opens.
-            </p>
-            <div className="mx-auto mt-9 max-w-xl lg:mx-0">
-              <WaitlistForm source="hero" />
-            </div>
+            <p className="l-caps mt-4">CK Labs · Coming soon</p>
           </div>
-
-          {/* Reactor: the Labs emblem, pure CSS. */}
-          <div className="labs-rise relative mx-auto aspect-square w-full max-w-[420px]" style={{ animationDelay: "150ms" }} aria-hidden>
-            <div className="labs-ring absolute inset-0 rounded-full border border-[#A98BFF]/25" />
-            <div className="labs-ring labs-ring-rev absolute inset-[9%] rounded-full border border-dashed border-[#F5C451]/30" />
-            <div className="labs-ring absolute inset-[19%] rounded-full border border-[#3DF5B0]/20" style={{ animationDuration: "22s" }} />
-            <span className="labs-orbit absolute inset-0">
-              <span className="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5C451] shadow-[0_0_18px_#F5C451]" />
+          <h1 className="l-h1 mt-8">
+            <span data-eye="headline" className="inline-block">
+              <Words text="The next challenge" />
             </span>
-            <span className="labs-orbit labs-ring-rev absolute inset-[9%]" style={{ animationDuration: "16s" }}>
-              <span className="absolute bottom-0 left-1/2 size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-[#3DF5B0] shadow-[0_0_16px_#3DF5B0]" />
-            </span>
-            <div className="labs-core absolute inset-[29%] grid place-items-center rounded-full">
-              <div className="text-center">
-                <FlaskConical size={44} className="mx-auto text-white drop-shadow-[0_0_18px_rgba(169,139,255,0.9)]" />
-                <p className="mt-2 font-mono text-[11px] font-bold tracking-[0.4em] text-white/85">CK·LABS</p>
-              </div>
-            </div>
-            {["LAB-001", "LAB-002", "LAB-003"].map((t, i) => (
-              <span
-                key={t}
-                className="labs-tag absolute rounded-md border border-white/12 bg-[#0A0D20]/90 px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-white/70 backdrop-blur"
-                style={{
-                  top: ["12%", "58%", "82%"][i],
-                  left: ["74%", "-4%", "62%"][i],
-                  animationDelay: `${i * 0.9}s`,
-                }}
-              >
-                <Lock size={9} className="mr-1 inline -translate-y-px" />
-                {t}
-              </span>
-            ))}
+            <br />
+            <em>
+              <Words text="is being built here." from={3} />
+            </em>
+          </h1>
+          <p className="l-lead mx-auto mt-6 max-w-2xl">
+            <span data-eye="line" className="inline-block">
+              New challenge models, tested in limited drops.
+            </span>{" "}
+            <span className="inline-block">Be first to hear when one opens.</span>
+          </p>
+          <div className="mx-auto mt-9 max-w-xl">
+            <WaitlistForm source="hero" />
           </div>
+          <EyePath root={hero} />
         </div>
       </section>
 
       {/* ── Locked experiments ── */}
-      <section className="relative px-4 py-20 sm:px-6" aria-labelledby="labs-exp">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col items-center gap-3 text-center">
-            <p className="font-mono text-[11px] tracking-[0.3em] text-[#A98BFF] uppercase">In the lab</p>
-            <h2 id="labs-exp" className="font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
-              Experiments in progress
-            </h2>
-            <p className="max-w-xl text-white/60">
-              Three models are being tested now. Their rules stay locked until each one is ready to drop.
-            </p>
+      <section className="px-4 pb-16 sm:px-6 sm:pb-24" aria-labelledby="labs-exp">
+        <div className="l-reveal mx-auto max-w-5xl">
+          <div className="l-card p-3 sm:p-4">
+            <div className="flex items-center justify-between px-2 pt-1 pb-4 sm:px-3">
+              <span className="flex items-center gap-2.5 text-[17px]">
+                <span className="l-logo" aria-hidden />
+                CK Labs
+              </span>
+              <span className="l-muted text-sm">Coming soon</span>
+            </div>
+            <div className="l-tile grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_260px] md:items-stretch">
+              <div className="self-center">
+                <h2 id="labs-exp" className="l-h2-left">
+                  Experiments <em>in progress</em>
+                </h2>
+                <p className="l-muted mt-4 max-w-md text-[17px] leading-relaxed">
+                  Three models are being tested now. Their rules stay locked until each one is ready to drop.
+                </p>
+              </div>
+              <div className="l-dark flex min-h-[180px] flex-col justify-between p-6">
+                <p className="text-2xl leading-tight font-light">
+                  Rules unlock
+                  <br />
+                  at launch
+                </p>
+                <div className="space-y-2.5" aria-hidden>
+                  <span className="l-bar l-bar-dark w-4/5" />
+                  <span className="l-bar l-bar-dark w-3/5" />
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 md:grid-cols-3">
+              {EXPERIMENTS.map(({ id, icon: Icon, kind, status, teaser }) => (
+                <article key={id} className="l-tile p-6">
+                  <div className="flex items-start justify-between">
+                    <span className="l-icon">
+                      <Icon size={18} strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className="l-tag">{status}</span>
+                  </div>
+                  <p className="l-caps mt-6">{id}</p>
+                  <h3 className="mt-1.5 text-xl">{kind}</h3>
+                  <p className="l-muted mt-2 text-[15px] leading-relaxed">{teaser}</p>
+                  {/* Blank spec lines: the rules stay hidden until the drop is announced. */}
+                  <div className="mt-6 space-y-2.5" aria-hidden>
+                    <span className="l-bar w-4/5" />
+                    <span className="l-bar w-3/5" />
+                    <span className="l-bar w-3/4" />
+                  </div>
+                  <p className="sr-only">Rules and pricing are locked until this experiment is announced.</p>
+                </article>
+              ))}
+            </div>
           </div>
-          <div className="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 [&>*]:w-[82%] [&>*]:shrink-0 md:[&>*]:w-auto">
-            {EXPERIMENTS.map((e, i) => (
-              <ExperimentCard key={e.id} e={e} i={i} />
-            ))}
+          <div className="l-dark l-lift mt-3 px-6 py-5">
+            <div className="flex items-center justify-between">
+              <span className="l-caps l-caps-dark">Experiments in the lab</span>
+              <span className="text-4xl leading-none font-light">{EXPERIMENTS.length}</span>
+            </div>
+            <div className="mt-4 flex gap-2" aria-hidden>
+              {EXPERIMENTS.map((e) => (
+                <span key={e.id} className="l-seg" />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── How it works ── */}
-      <section className="relative px-4 py-20 sm:px-6" aria-labelledby="labs-how">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <p className="font-mono text-[11px] tracking-[0.3em] text-[#F5C451] uppercase">The process</p>
-            <h2 id="labs-how" className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
-              How CK Labs works
-            </h2>
+      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-how">
+        <div className="l-reveal mx-auto max-w-3xl">
+          <Heading id="labs-how" text="How CK Labs" accent="works" />
+          <div className="l-dark l-lift mt-12 px-6 py-2 sm:px-9 sm:py-4">
+            <p className="l-caps l-rule flex items-center gap-2.5 py-5" style={{ color: "#fff" }}>
+              <FlaskConical size={15} aria-hidden /> From drop to decision
+            </p>
+            <ol>
+              {STEPS.map((s) => (
+                <li key={s.n} className="l-rule grid grid-cols-[44px_1fr] py-6 sm:grid-cols-[72px_1fr]">
+                  <span className="l-num" aria-hidden>
+                    {s.n}
+                  </span>
+                  <div>
+                    <h3 className="l-caps l-caps-dark">{s.title}</h3>
+                    <p className="mt-2 text-xl leading-snug font-light sm:text-2xl">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <span
-              className="labs-line pointer-events-none absolute left-[12%] right-[12%] top-7 hidden h-px lg:block"
-              aria-hidden
-            />
-            {STEPS.map((s) => (
-              <li
-                key={s.n}
-                className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#A98BFF]/40"
-              >
-                <span className="relative grid size-14 place-items-center rounded-2xl border border-[#A98BFF]/35 bg-[#0B0F24] font-mono text-lg font-bold text-[#CDBBFF] shadow-[0_0_30px_-8px_#7C5CFF]">
-                  {s.n}
-                </span>
-                <h3 className="mt-5 text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/60">{s.text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       {/* ── Why join ── */}
-      <section className="relative px-4 py-20 sm:px-6" aria-labelledby="labs-why">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="labs-why" className="text-center font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
-            Why join the waitlist
-          </h2>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-why">
+        <div className="l-reveal mx-auto max-w-5xl">
+          <Heading id="labs-why" text="Why join" accent="the waitlist" />
+          <div className="l-card mt-12 grid gap-3 p-3 sm:gap-4 sm:p-4 md:grid-cols-3">
             {PERKS.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#7C5CFF]/[0.10] to-transparent p-7">
-                <span className="grid size-11 place-items-center rounded-xl bg-[#7C5CFF]/20 text-[#CDBBFF]">
-                  <Icon size={20} aria-hidden />
+              <div key={title} className="l-tile p-6 sm:p-7">
+                <span className="l-icon">
+                  <Icon size={18} strokeWidth={1.75} aria-hidden />
                 </span>
-                <h3 className="mt-5 text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/60">{text}</p>
+                <h3 className="mt-6 text-xl">{title}</h3>
+                <p className="l-muted mt-2 text-[15px] leading-relaxed">{text}</p>
               </div>
             ))}
           </div>
@@ -418,21 +442,19 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="relative px-4 py-20 sm:px-6" aria-labelledby="labs-faq">
-        <div className="mx-auto max-w-3xl">
-          <h2 id="labs-faq" className="text-center font-display text-3xl font-extrabold tracking-tight sm:text-[44px]">
-            Questions
-          </h2>
-          <div className="mt-10 divide-y divide-white/[0.08] rounded-3xl border border-white/10 bg-white/[0.02]">
+      <section className="px-4 py-16 sm:px-6 sm:py-24" aria-labelledby="labs-faq">
+        <div className="l-reveal mx-auto max-w-3xl">
+          <Heading id="labs-faq" text="Good" accent="questions" />
+          <div className="l-card mt-12 px-6 sm:px-8">
             {FAQ.map((f) => (
-              <details key={f.q} className="group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="l-faq group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-white/15 text-white/60 transition-transform group-open:rotate-45">
+                  <span className="l-plus transition-transform group-open:rotate-45" aria-hidden>
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-white/60">{f.a}</p>
+                <p className="l-muted pb-6 text-[15px] leading-relaxed">{f.a}</p>
               </details>
             ))}
           </div>
@@ -442,18 +464,19 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
       <PayoutsMarquee payouts={payouts} />
 
       {/* ── Final CTA ── */}
-      <section className="relative px-4 pt-10 pb-24 sm:px-6">
-        <div className="labs-final relative mx-auto max-w-4xl overflow-hidden rounded-[32px] border border-[#A98BFF]/25 px-6 py-14 text-center sm:px-14">
-          <div className="labs-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-          <p className="relative font-mono text-[11px] tracking-[0.3em] text-[#A98BFF] uppercase">Be first through the door</p>
-          <h2 className="relative mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Get early access to <span className="labs-gradient-text">CK Labs</span>
-          </h2>
-          <div className="relative mx-auto mt-9 max-w-xl">
-            <WaitlistForm source="footer" compact />
+      <section className="px-4 pt-16 pb-20 sm:px-6 sm:pt-24" aria-labelledby="labs-join">
+        <div className="l-reveal l-card mx-auto max-w-2xl px-5 py-12 text-center sm:px-14 sm:py-16">
+          <span className="l-app l-app-sm mx-auto">
+            <FlaskConical strokeWidth={1.5} aria-hidden />
+          </span>
+          <div className="mt-8">
+            <Heading id="labs-join" text="Get early access to" accent={"CK\u00a0Labs"} />
+          </div>
+          <div className="mt-9">
+            <WaitlistForm source="footer" />
           </div>
         </div>
-        <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-relaxed text-white/35">
+        <p className="l-muted mx-auto mt-12 max-w-3xl text-center text-xs leading-relaxed">
           CK Labs experiments are evaluations on simulated accounts and do not involve trading real money. Each drop has
           its own rules, published before it opens, and may be limited in number or time. Experiments may be changed,
           paused or retired, and a drop is not guaranteed to return. Payouts shown are performance rewards paid on standard
@@ -466,41 +489,58 @@ export function LabsPage({ payouts = [] }: { payouts?: TopPayout[] }) {
 }
 
 const LABS_CSS = `
-.labs-grid{background-image:linear-gradient(rgba(169,139,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,255,.09) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
-.labs-aurora{background:radial-gradient(closest-side,rgba(124,92,255,.45),transparent),radial-gradient(closest-side at 70% 60%,rgba(245,196,81,.16),transparent),radial-gradient(closest-side at 25% 65%,rgba(61,245,176,.12),transparent);filter:blur(30px);animation:labs-breathe 9s ease-in-out infinite}
-.labs-scan{background:linear-gradient(180deg,transparent,rgba(169,139,255,.10),transparent);animation:labs-scan 7s linear infinite}
-.labs-gradient-text{background:linear-gradient(100deg,#CDBBFF 0%,#A98BFF 35%,#F5C451 70%,#FFE3A3 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:labs-shine 6s linear infinite}
-.labs-cta{background:linear-gradient(100deg,#F5C451,#FFE3A3 45%,#F5C451);background-size:200% auto;box-shadow:0 0 30px -6px rgba(245,196,81,.7);animation:labs-shine 5s linear infinite}
-.labs-cta:hover{box-shadow:0 0 44px -4px rgba(245,196,81,.9)}
-.labs-input:focus-within{border-color:rgba(169,139,255,.6);box-shadow:0 0 0 4px rgba(124,92,255,.15),0 0 40px -10px rgba(124,92,255,.7)}
-.labs-ring{animation:labs-spin 30s linear infinite}
-.labs-ring-rev{animation-direction:reverse}
-.labs-orbit{animation:labs-spin 12s linear infinite}
-.labs-core{background:radial-gradient(circle at 35% 30%,#8F72FF,#3B1FA8 55%,#140A3A);box-shadow:0 0 80px -6px rgba(124,92,255,.85),inset 0 0 40px rgba(255,255,255,.12);animation:labs-pulse 4s ease-in-out infinite}
-.labs-tag{animation:labs-float 5s ease-in-out infinite}
-.labs-card{animation:labs-rise .7s both cubic-bezier(.2,.7,.2,1)}
-.labs-card:hover{border-color:color-mix(in srgb,var(--tone) 45%,transparent);transform:translateY(-4px);transition:transform .35s,border-color .35s}
-.labs-card-glow{background:var(--tone)}
-.labs-redact{background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.05),rgba(255,255,255,.18));background-size:200% 100%;filter:blur(1.5px);animation:labs-shimmer 2.4s linear infinite}
-.labs-lock{animation:labs-float 4s ease-in-out infinite}
-.labs-blink{animation:labs-blink 1.6s ease-in-out infinite}
-.labs-line{background:linear-gradient(90deg,transparent,rgba(169,139,255,.5),rgba(245,196,81,.5),transparent)}
-.labs-final{background:radial-gradient(ellipse at 50% 0%,rgba(124,92,255,.28),transparent 65%),#070A1C}
-.labs-rise{animation:labs-rise .8s both cubic-bezier(.2,.7,.2,1)}
-.labs-pop{animation:labs-rise .45s both}
-@keyframes labs-spin{to{transform:rotate(360deg)}}
-@keyframes labs-pulse{50%{box-shadow:0 0 110px 0 rgba(124,92,255,.95),inset 0 0 40px rgba(255,255,255,.18)}}
-@keyframes labs-float{50%{transform:translateY(-8px)}}
-@keyframes labs-breathe{50%{opacity:.75;transform:translateX(-50%) scale(1.05)}}
-@keyframes labs-scan{0%{transform:translateY(-160px)}100%{transform:translateY(900px)}}
-@keyframes labs-shine{to{background-position:200% center}}
-@keyframes labs-shimmer{to{background-position:-200% 0}}
-@keyframes labs-blink{50%{opacity:.3}}
-@keyframes labs-rise{from{opacity:0;transform:translateY(18px)}}
-.labs-marquee{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.labs-track{animation:labs-marquee calc(var(--n) * 3.2s) linear infinite}
-.labs-marquee:hover .labs-track{animation-play-state:paused}
-@keyframes labs-marquee{to{transform:translateX(calc(-50% - .5rem))}}
-@media (prefers-reduced-motion:reduce){.labs-marquee{overflow-x:auto}}
-@media (prefers-reduced-motion:reduce){.labs *{animation:none!important;transition:none!important}}
+.labs{--l-blue:#0938FB;--l-ink:#1A1C1E;--l-muted:#5A5E62;--l-tile:#F3F3F3;--l-dark:#2D3232;color-scheme:light;color:var(--l-ink);font-family:"Helvetica Neue",var(--font-inter),Arial,sans-serif;background:linear-gradient(rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(90deg,rgba(26,28,30,.045) 1px,transparent 1px) 50% 0/80px 80px,linear-gradient(180deg,#FCFEFB 0,#FCFEFB 480px,#E6E9E6 1500px,#FCFEFB 2300px,#FCFEFB 70%,#E2E5E2 100%)}
+.labs :is(h1,h2,h3,.l-lead){text-wrap:balance}
+.labs :is(h1,h2,h3){font-family:inherit;font-weight:400;letter-spacing:-.025em}
+.labs em{font-family:var(--font-labs-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:1.1em}
+.labs .l-h1{font-weight:300;font-size:clamp(42px,7.4vw,84px);line-height:1;letter-spacing:-.045em}
+.labs :is(.l-h2,.l-h2-left){font-weight:300;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.04em}
+.l-lead{font-size:clamp(19px,2.2vw,24px);line-height:1.4;letter-spacing:-.015em}
+.l-muted{color:var(--l-muted)}
+.labs .l-caps{font-size:12px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--l-muted)}
+.labs .l-caps-dark{color:#B9BFBF}
+.l-card{background:#FDFEFD;border-radius:16px;box-shadow:0 0 0 1px rgba(26,28,30,.06),0 22px 50px -14px rgba(26,28,30,.2)}
+.l-tile{background:var(--l-tile);border-radius:14px}
+.l-dark{background:var(--l-dark);color:#FDFEFD;border-radius:12px}
+.l-lift{box-shadow:0 22px 50px -14px rgba(26,28,30,.38)}
+.l-rule:not(:last-child){border-bottom:1px solid rgba(255,255,255,.1)}
+.l-num{font-size:24px;font-weight:300;line-height:1;color:#8E9696}
+.l-tag{display:inline-block;padding:5px 9px;border-radius:4px;background:#FDFEFD;box-shadow:0 2px 8px rgba(26,28,30,.16);font-size:11px;line-height:1.2;letter-spacing:.05em;text-transform:uppercase;color:var(--l-ink)}
+.l-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#65686C;color:#fff}
+.l-logo{width:26px;height:26px;border-radius:7px;background:var(--l-ink)}
+.l-bar{display:block;height:6px;border-radius:3px;background:#D2D3D4}
+.l-bar-dark{background:rgba(255,255,255,.35)}
+.l-seg{flex:1;height:10px;border-radius:5px;background:#DFE3E3}
+.l-app{display:grid;place-items:center;width:128px;height:128px;border-radius:30%;background:linear-gradient(180deg,#31373B,#121517);color:#fff;box-shadow:0 24px 48px -12px rgba(26,28,30,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.l-app svg{width:60px;height:60px}
+.l-app-sm{width:84px;height:84px}
+.l-app-sm svg{width:40px;height:40px}
+.l-field{background:#FDFEFD;border-radius:30px;box-shadow:0 0 0 1px rgba(26,28,30,.14),0 16px 36px -14px rgba(26,28,30,.25);transition:box-shadow .2s}
+.l-field:focus-within{box-shadow:0 0 0 2px var(--l-blue),0 16px 36px -14px rgba(26,28,30,.25)}
+.labs input{color:var(--l-ink)}
+.labs input::placeholder{color:#686C70;opacity:1}
+.l-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;flex-shrink:0;border-radius:24px;background:var(--l-blue);color:#fff;font-size:17px;letter-spacing:-.01em;cursor:pointer;transition:background .2s,transform .1s}
+.l-btn:hover{background:#062BCB}
+.l-btn:active{transform:scale(.98)}
+.l-btn:disabled{opacity:.8}
+.l-link{display:inline-flex;align-items:center;gap:6px;border-radius:4px;color:var(--l-blue);font-size:17px;text-underline-offset:4px}
+.l-link:hover{text-decoration:underline}
+.l-plus{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:1px solid var(--l-blue);border-radius:50%;color:var(--l-blue)}
+.l-faq:not(:last-child){border-bottom:1px solid rgba(26,28,30,.1)}
+.l-error{color:#B3161F}
+.labs :is(a,button,summary,.l-marquee):focus-visible{outline:2px solid var(--l-blue);outline-offset:4px}
+.l-eye{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#1A1C1E 0 4px,#FDFEFD 4.5px);border:2px solid var(--l-ink);box-shadow:0 4px 12px rgba(26,28,30,.25);opacity:0;transition:opacity .4s}
+.l-path{fill:none;stroke:var(--l-ink);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;opacity:0;transition:opacity .4s}
+.l-word{display:inline-block;animation:l-word .6s both cubic-bezier(.2,.7,.2,1)}
+.l-drop{animation:l-drop .9s both cubic-bezier(.2,.8,.2,1)}
+.l-pop{animation:l-word .45s both}
+@keyframes l-word{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
+@keyframes l-drop{from{opacity:0;transform:translateY(18px) rotate(8deg) scale(.8)}}
+@supports (animation-timeline:view()){.l-reveal{animation:l-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 220px}}
+@keyframes l-reveal{from{opacity:.2;transform:translateY(36px)}}
+.l-marquee{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.l-track{animation:l-marquee calc(var(--n) * 3.2s) linear infinite}
+.l-marquee:hover .l-track{animation-play-state:paused}
+@keyframes l-marquee{to{transform:translateX(calc(-50% - .5rem))}}
+@media (prefers-reduced-motion:reduce){.l-marquee{overflow-x:auto}.labs *{animation:none!important;transition:none!important}}
 `;
