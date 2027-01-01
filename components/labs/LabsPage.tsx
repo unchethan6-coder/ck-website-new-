@@ -206,7 +206,8 @@ function EyePath({ root }: { root: React.RefObject<HTMLDivElement | null> }) {
       const HOLD = 550;
       const start = performance.now();
       const tick = (now: number) => {
-        const t = now - start;
+        // A frame's timestamp can be slightly earlier than start.
+        const t = Math.max(now - start, 0);
         const leg = Math.min(Math.floor(t / (MOVE + HOLD)), points.length - 2);
         const k = Math.min((t - leg * (MOVE + HOLD)) / MOVE, 1);
         const e = 1 - Math.pow(1 - k, 3);
