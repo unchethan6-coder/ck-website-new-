@@ -22,6 +22,8 @@ export function getCookieConsent(): CookieChoice | null {
  * Cookie notice. Nothing beyond strictly necessary cookies may run until the
  * visitor accepts, so analytics/marketing scripts should listen for the
  * `ck:cookie-consent` event (or call getCookieConsent) before initialising.
+ *
+ * On phones it is a short bar, so it doesn't cover the hero's main button.
  */
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -48,14 +50,25 @@ export function CookieConsent() {
       aria-modal="false"
       aria-label="Cookie notice"
       data-od-id="cookie-consent"
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-white/10 bg-[#080B18]/97 px-4 py-4 shadow-[0_-12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-6"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-white/10 bg-[#080B18]/97 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-6 sm:pt-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 sm:gap-3 lg:flex-row lg:items-center lg:gap-6">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/65">
+          <p className="text-xs leading-[1.45] text-white/75 sm:hidden">
+            We use essential cookies and, if you agree, analytics and marketing cookies. See our{" "}
+            <Link href="/cookie-policy" className="font-semibold text-[#A98BFF] underline underline-offset-2">
+              Cookie Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy-policy" className="font-semibold text-[#A98BFF] underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+          <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-white/65 sm:block">
             Cookie notice
           </p>
-          <p className="mt-1 max-w-3xl text-xs leading-5 text-white/75">
+          <p className="mt-1 hidden max-w-3xl text-xs leading-5 text-white/75 sm:block">
             We use strictly necessary cookies to run this site and to keep your
             evaluation dashboard session secure. With your permission we also use
             analytics and marketing cookies to measure how traders find our
@@ -78,18 +91,18 @@ export function CookieConsent() {
           </p>
         </div>
 
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:ml-auto">
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex lg:ml-auto">
           <button
             type="button"
             onClick={() => decide("essential")}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] px-5 text-xs font-bold text-white transition-colors hover:border-white/40 hover:bg-white/[0.12]"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] px-2 text-xs sm:px-5 font-bold text-white transition-colors hover:border-white/40 hover:bg-white/[0.12]"
           >
             Reject non-essential
           </button>
           <button
             type="button"
             onClick={() => decide("all")}
-            className="brand-gradient-btn inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-xs font-bold text-[#1A1030] transition-transform hover:-translate-y-0.5"
+            className="brand-gradient-btn inline-flex min-h-11 items-center justify-center rounded-xl px-2 text-xs font-bold text-[#1A1030] sm:px-5 transition-transform hover:-translate-y-0.5"
           >
             Accept all cookies
           </button>

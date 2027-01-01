@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ArrowRight, Play, BarChart2, Coins, Snowflake, Zap } from "lucide-react";
 import { ChristmasLights, Snowfall } from "@/components/fx/Snowfall";
 import { CHRISTMAS_MASCOT } from "@/lib/seasonal";
+import { useCtaTiming } from "@/components/fx/useCtaTiming";
 import type { HeroVideo } from "@/lib/heroTakeover";
 
 /** Interactions a browser accepts as permission to play sound. */
@@ -45,6 +46,8 @@ export function Hero({
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
+  // Homepage only: the VIP copy passes `aside`, the ad landing page passes `copy`.
+  const ctaRef = useCtaTiming(!copy && !aside);
   // Sound. Browsers refuse to start audio before the visitor has interacted with
   // the page, so: try with sound, and where that is refused keep the muted loop
   // running and switch the sound on at the first click, tap or key press.
@@ -271,6 +274,7 @@ export function Hero({
             >
               {/* The challenge table is on this page (the homepage or its VIP copy), so scroll to it. */}
               <a
+                ref={ctaRef}
                 href="#start-challenge"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl brand-gradient-btn px-6 py-3.5 text-sm sm:text-base font-bold text-[#1A1030] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 text-center shadow-lg hover:shadow-cyan-500/25"
               >
